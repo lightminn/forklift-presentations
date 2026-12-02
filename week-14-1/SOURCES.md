@@ -42,6 +42,8 @@
 
 ws1 Isaac 묶음 잡 23495, 스냅숏 `deck14_3c8cdc79`(lightminn/forklift main 3c8cdc79), 실행 폴더 `/home/projects/forklift/test_runs/deck14_3c8cdc79/`. riib 런처 기본값(learned 원거리 인식 · SLAM · `BOTTOM_DECK=auto`)에 `--robot-camera`, `VIEWS=quarter,chase`, 영상 켬, 판정용 프레임 저장 끔.
 
+덱을 게시한 뒤(2026-12-03) ws1 원본은 보관 후 지웠다. 덱에 쓴 원본 넷과 세 `result.json` 은 `gdrive:forklift-archive/ws1-cleanup-20261203-c/deck14_sources/` 에 원래 상대경로 그대로(+ `SHA256SUMS`, sha256 앞 12자리가 아래 표와 일치, rclone check 7 파일 일치), 실행 폴더 전체와 스냅숏은 같은 폴더의 `deck14.tar.zst`(md5 일치)에 있다.
+
 세 실행의 결과(`run/result.json`): `dk_epal_random_1_s0` success · phase complete, `dk_grounded_random_1_s0` success · phase complete, `dk_shelf_random_2_s0` success false · phase observe(`observe:all_candidates_exhausted:perception_no_pallet:support_unverified` — 선반을 팔레트로 받아들이지 않고 삽입으로 넘어가지 않음, 의도한 결과). 묶음 종료 코드 1 은 이 거부 실행 때문이다. 세 실행 모두 SLAM 온라인 매핑(riib 장면은 승인된 조사 번들이 없음).
 
 | 파일 | 원본(실행 폴더 `run/` 안, sha256 앞 12자리) | 편집 | 결과 sha256 앞 12자리 | 쓴 장 |
