@@ -1,4 +1,4 @@
-"""Build the Riibotics second-meeting UOS web deck (week 15-1) and its Korean speaker script.
+"""Build the Riibotics second-meeting UOS web deck (week 15) and its Korean speaker script.
 
 Run from any directory with Python 3. No third-party build dependencies.
 
@@ -594,7 +594,7 @@ add(T('S19_NAME'), T('S19_NAME'), 60, f"""
     '표: 리보틱스에 확인할 사항', '질의응답')
 
 
-TITLE = '리보틱스 2차 미팅'
+TITLE = '최종 발표 · 리보틱스 2차 미팅'
 
 
 def build():
