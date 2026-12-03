@@ -44,15 +44,14 @@ ws1 Isaac 묶음 잡 23495, 스냅숏 `deck14_3c8cdc79`(lightminn/forklift main 
 
 덱을 게시한 뒤(2026-12-03) ws1 원본은 보관 후 지웠다. 덱에 쓴 원본 넷과 세 `result.json` 은 `gdrive:forklift-archive/ws1-cleanup-20261203-c/deck14_sources/` 에 원래 상대경로 그대로(+ `SHA256SUMS`, sha256 앞 12자리가 아래 표와 일치, rclone check 7 파일 일치), 실행 폴더 전체와 스냅숏은 같은 폴더의 `deck14.tar.zst`(md5 일치)에 있다.
 
-세 실행의 결과(`run/result.json`): `dk_epal_random_1_s0` success · phase complete, `dk_grounded_random_1_s0` success · phase complete, `dk_shelf_random_2_s0` success false · phase observe(`observe:all_candidates_exhausted:perception_no_pallet:support_unverified` — 선반을 팔레트로 받아들이지 않고 삽입으로 넘어가지 않음, 의도한 결과). 묶음 종료 코드 1 은 이 거부 실행 때문이다. 세 실행 모두 SLAM 온라인 매핑(riib 장면은 승인된 조사 번들이 없음).
+세 실행의 결과(`run/result.json`): `dk_epal_random_1_s0` success · phase complete, `dk_grounded_random_1_s0` success · phase complete, `dk_shelf_random_2_s0` success false · phase observe(`observe:all_candidates_exhausted:perception_no_pallet:support_unverified` — 원거리 6 관측 모두 비규격 후보(parametric:x, identity confirmed)로 맞췄으나 Isaac 에 작업 지시 하중이 없어 support_unverified · pickable=false 로 집기 보류, 옆면 단계 · 삽입 전환 0. 시험체 `shelf_closed` 는 팔레트 크기(0.80 × 0.60 × 0.144 m)에 옆면이 깊이 방향으로 막힌 받침대로 선반처럼 생기지 않았다. 이 실행의 영상은 2026-12-03 덱에서 내렸다). 묶음 종료 코드 1 은 이 거부 실행 때문이다. 세 실행 모두 SLAM 온라인 매핑(riib 장면은 승인된 조사 번들이 없음).
 
 | 파일 | 원본(실행 폴더 `run/` 안, sha256 앞 12자리) | 편집 | 결과 sha256 앞 12자리 | 쓴 장 |
 |---|---|---|---|---|
-| `dk10_cam.mp4` · `_poster.jpg` | `dk_epal_random_1_s0/run/camera_rgb.mp4` (640 × 480, 251.4 s, 30fd5417d1db) | 처음 135 s, 5배속, 30 fps → 27 s; 포스터는 10 s 프레임 | 0368fdd74990 · 7736d295494d | 09 |
-| `dk10_top.mp4` · `_poster.jpg` | `dk_epal_random_1_s0/run/transport.mp4` (1280 × 720, e75b422c7717) | 같은 구간 · 배속, 960 폭 | 0552a1a74204 · 23871c8ad814 | 09 |
+| `dk10_cam.mp4` · `_poster.jpg` | `dk_epal_random_1_s0/run/camera_rgb.mp4` (640 × 480, 251.4 s, 30fd5417d1db) | 106.7–139.0 s(옆면 검사 뒤 2차 관측 → 삽입 완료 136.3 s 뒤; 옆면 검사 25.0–106.7 s 생략), 2배속, 30 fps → 16.2 s; 포스터는 8 s 프레임 | 8f0f3971d8e1 · 394edee6b280 | 09 |
+| `dk10_top.mp4` · `_poster.jpg` | `dk_epal_random_1_s0/run/transport.mp4` (1280 × 720, e75b422c7717) | 같은 구간 · 배속, 960 폭 | 93b99f34fc57 · a9788ff5729b | 09 |
 | `dk11_grounded.mp4` · `_poster.jpg` | `dk_grounded_random_1_s0/run/view_quarter.mp4` (253.2 s, a1cc547d601b) | 전체, 10배속 → 25.3 s, 960 폭; 포스터 3 s | 6d384b40762b · 9ba917d609e2 | 10 |
-| `dk11_shelf.mp4` · `_poster.jpg` | `dk_shelf_random_2_s0/run/view_quarter.mp4` (60.9 s, 1baf213f8e4d) | 전체, 2.5배속 → 24.3 s, 960 폭; 포스터 3 s | 3e32568c633f · 5a6515ba8acd | 10 |
-| `th_recog.jpg` | `dk10_cam_poster.jpg` | 가운데 16:10 자르기 → 320 × 200 | 2c1bd8ce27e8 | 01 |
+| `th_recog.jpg` | 이전 `dk10_cam_poster.jpg`(= `camera_rgb.mp4` 50 s 프레임) | 가운데 16:10 자르기 → 320 × 200 | 2c1bd8ce27e8 | 01 |
 
 지게차 카메라 영상의 초록 상자와 「팔레트 1.43 m」 같은 거리 표시는 러너가 렌더에 그린 대상 표시다(고른 대상 하나에만 붙음). 영상의 경로 색(접근 파랑 · 운반 주황 · 복귀 보라 · 하역 초록 고리)은 06 장과 같은 riib 표시 색이고, 09 · 10 장 범례가 그 색이다.
 
@@ -69,7 +68,7 @@ ws1 Isaac 묶음 잡 23495, 스냅숏 `deck14_3c8cdc79`(lightminn/forklift main 
 | 07 | CT 조사 `missions.csv`, `src/forklift_core/mission/delivery.py` | 하역 오차 82건 중앙 14.7 · p90 33.1 · 최대 43.9 mm, 판정선 80 mm |
 | 08 | `docs/validation/2026-11-30-slam-loc-accuracy.md` 4.1, `2026-11-16-reloc-observe-move.md` | 위치 p90 3.3–5.3 cm · 최대 7.1 cm, 오도메트리만 0.55–0.82 m; 초기 위치 83곳 중 67곳 · 틀린 확정 0 |
 | 09 | PR #57, PR #51, `docs/design/2026-10-15-pallet-recognition-generality.md` | 합성 8,160 장면 · 재현율 98.6 %, 추적 정체 오류 0, 융합 20 mm · 2°(1.3–1.5 m) |
-| 10 | `docs/validation/2026-11-19-bottom-deck-structure-isaac.md`, ADR 0004 D6 | 일반 · 밑판 없는 팔레트 각 3/3 완주, 닫힌 선반 3/3 원거리 거부, 주기 +73.2–86.5 s |
+| 10 | `docs/validation/2026-11-19-bottom-deck-structure-isaac.md`, `docs/validation/2026-10-20-bottom-deck-side-evidence.md`, ADR 0004 D6, 사용자 결정 2026-12-03 | structure 켬: 일반 · 밑판 없는 팔레트 각 3/3 완주, 주기 +73.2–86.5 s; 끔 대조(10-20, 이전 버전): 밑판 없는 팔레트 3/3 완주; structure 검사는 기본에서 끄고 옵션으로 남기기로 결정(코드 전환 전) |
 | 11 | PR #87 · #90 · #93 · #95 | FMS 제품 7종 조사 → 대기열 · 상태 경보 · 실적 요약 |
 | 12 | `week-11` 09 장 | 전력 · 제어 계통 |
 | 13 | `docs/validation/2026-11-24-arrival-day.md` 2 절, `week-11` 10 장 | 11-24 조립 · 굽기, 링크 30 s 틈 0 · 왕복 최대 9.14 ms; V1.0 최종판(사용자 결정 2026-11-18) |

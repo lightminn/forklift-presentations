@@ -1209,3 +1209,10 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .comparison.h7.sc14 td { padding:4px 12px; }
 .comparison.h7.sc14 td.tcol img, .comparison.h7.sc14 td.tcol .tnone { width:112px; height:62px; }
 .comparison.h7.sc14 td.tcol, .comparison.h7.sc14 th.tcol { width:122px; }
+
+/* slide 10: one video + table after the closed-box video was dropped (2026-12-03) */
+.bt14 { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:24px; min-height:0; align-items:center; }
+.bt14 > .shot { height:auto; min-height:0; }
+.bt14 > .shot .media { width:100%; height:auto; }
+.bt14 > .shot figcaption { font-size:17px; margin-top:6px; }
+.bt14r { justify-content:center; }

@@ -3,7 +3,7 @@
 <link rel="icon" href="data:,">
 <script src="vendor/react.production.min.js"></script><script src="vendor/react-dom.production.min.js"></script><script src="./support.js"></script></head>
 <body><x-dc><helmet><meta name="viewport" content="width=device-width, initial-scale=1"><title>리보틱스 2차 미팅</title>
-<link rel="stylesheet" href="vendor/uos-slide-template/fonts/fonts.css"><link rel="stylesheet" href="vendor/uos-slide-template/_ds_bundle.css"><link rel="stylesheet" href="vendor/uos-slide-template/styles.css"><link rel="stylesheet" href="deck.css?v=4111ba6a607c"><script src="vendor/uos-slide-template/_ds_bundle.js"></script></helmet>
+<link rel="stylesheet" href="vendor/uos-slide-template/fonts/fonts.css"><link rel="stylesheet" href="vendor/uos-slide-template/_ds_bundle.css"><link rel="stylesheet" href="vendor/uos-slide-template/styles.css"><link rel="stylesheet" href="deck.css?v=886b6d750ff0"><script src="vendor/uos-slide-template/_ds_bundle.js"></script></helmet>
 <x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1280" height="720" hint-size="100%,100%">
 <section class="title-section" data-label="리보틱스 2차 미팅" data-screen-label="01" data-duration="20" data-speaker-notes="권장 20초
 
@@ -20,7 +20,7 @@
 
 <section data-label="중간 미팅 이후 진행 현황" data-screen-label="02" data-duration="70" data-speaker-notes="권장 70초
 
-먼저 중간 미팅 이후 달라진 것을 한 장으로 정리했습니다. 첫째, 미팅 뒤에 보내 주신 시연 시나리오 다섯 가지 가운데 네 가지를 Isaac 시뮬레이션에서 끝까지 자율로 수행합니다. 둘째, 팔레트 하나를 옮기던 단일 임무가 이제는 시작 위치를 스스로 찾고 팔레트 세 개를 사람 개입 없이 이어서 옮기는 연속 이송이 되었습니다. 셋째, 팔레트 인식은 학습 모델로 여러 팔레트를 나눠 보고 대상을 골라 추적하며, 밑판 없는 팔레트는 집고 선반은 거부합니다. 넷째, 운용 콘솔에 작업 대기열과 장비 상태, 실적 요약을 넣었습니다. 다섯째, 하드웨어는 메인보드를 제작해 펌웨어를 올리고 실제 모터를 돌려 보는 단계까지 왔습니다. 순서대로 말씀드리겠습니다. (전환)
+먼저 중간 미팅 이후 달라진 것을 한 장으로 정리했습니다. 첫째, 미팅 뒤에 보내 주신 시연 시나리오 다섯 가지 가운데 네 가지를 Isaac 시뮬레이션에서 끝까지 자율로 수행합니다. 둘째, 팔레트 하나를 옮기던 단일 임무가 이제는 시작 위치를 스스로 찾고 팔레트 세 개를 사람 개입 없이 이어서 옮기는 연속 이송이 되었습니다. 셋째, 팔레트 인식은 학습 모델로 여러 팔레트를 나눠 보고 대상을 골라 추적하며, 밑판 없는 팔레트도 옆면을 확인해 집습니다. 넷째, 운용 콘솔에 작업 대기열과 장비 상태, 실적 요약을 넣었습니다. 다섯째, 하드웨어는 메인보드를 제작해 펌웨어를 올리고 실제 모터를 돌려 보는 단계까지 왔습니다. 순서대로 말씀드리겠습니다. (전환)
 
 [Sources]
 표: 중간 미팅 때와 지금, 썸네일은 뒤 장의 영상 · 그림
@@ -32,7 +32,7 @@
 [/Sources]" style="background:#fff">
 <x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="01  요약 · 중간 미팅 이후 진행 현황"><div class="slide-body">
 <h2 class="headline">시연 시나리오 4종 자율 완주, 메인보드 제작을 마치고 모터 벤치 시험 중</h2>
-<table class="comparison h7 sum14"><tr><th class="tcol"></th><th>항목</th><th>중간 미팅</th><th>현재</th></tr><tr><td class="tcol"><img src="assets/th_aisle.jpg" alt="좁은 통로 rack 장면 상부 시점"></td><td>시연 시나리오</td><td>접근 상황 A–D (단일 팔레트)</td><td>5종 중 4종 자율 완주 (컨베이어 제외)</td></tr><tr><td class="tcol"><img src="assets/th_line.jpg" alt="일자 배치 연속 이송 장면 상부 시점"></td><td>운반 임무</td><td>팔레트 1개 하역 후 복귀</td><td>초기 위치 추정 후 3개 연속 이송</td></tr><tr><td class="tcol"><img src="assets/th_recog.jpg" alt="지게차 카메라에 보이는 여러 팔레트"></td><td>팔레트 인식</td><td>규격 치수 기반 기하 규칙</td><td>인스턴스 분할 · 치수 정합 · 선반 구별</td></tr><tr><td class="tcol"><img src="assets/th_console.jpg" alt="운용 콘솔 작업 대기열 화면"></td><td>운용 콘솔</td><td>원격 감시 · 조종 위주</td><td>작업 대기열 · 상태 경보 · 실적 요약</td></tr><tr><td class="tcol"><img src="assets/th_board.jpg" alt="메인보드 3D 렌더"></td><td>하드웨어</td><td>구동 보드 설계 중</td><td>메인보드 V1.0 제작 · 모터 벤치 시험</td></tr></table>
+<table class="comparison h7 sum14"><tr><th class="tcol"></th><th>항목</th><th>중간 미팅</th><th>현재</th></tr><tr><td class="tcol"><img src="assets/th_aisle.jpg" alt="좁은 통로 rack 장면 상부 시점"></td><td>시연 시나리오</td><td>접근 상황 A–D (단일 팔레트)</td><td>5종 중 4종 자율 완주 (컨베이어 제외)</td></tr><tr><td class="tcol"><img src="assets/th_line.jpg" alt="일자 배치 연속 이송 장면 상부 시점"></td><td>운반 임무</td><td>팔레트 1개 하역 후 복귀</td><td>초기 위치 추정 후 3개 연속 이송</td></tr><tr><td class="tcol"><img src="assets/th_recog.jpg" alt="지게차 카메라에 보이는 여러 팔레트"></td><td>팔레트 인식</td><td>규격 치수 기반 기하 규칙</td><td>인스턴스 분할 · 치수 정합 · 밑판 없는 팔레트 적재</td></tr><tr><td class="tcol"><img src="assets/th_console.jpg" alt="운용 콘솔 작업 대기열 화면"></td><td>운용 콘솔</td><td>원격 감시 · 조종 위주</td><td>작업 대기열 · 상태 경보 · 실적 요약</td></tr><tr><td class="tcol"><img src="assets/th_board.jpg" alt="메인보드 3D 렌더"></td><td>하드웨어</td><td>구동 보드 설계 중</td><td>메인보드 V1.0 제작 · 모터 벤치 시험</td></tr></table>
 
 </div></x-import>
 </section>
@@ -192,20 +192,20 @@ missions.csv: done 82 건 delivery_error — 중앙 14.7 · p90 33.1 · 최대 4
 
 <section data-label="다중 팔레트 인식과 추적" data-screen-label="10" data-duration="60" data-speaker-notes="권장 60초
 
-팔레트 인식입니다. 현장에는 팔레트가 여러 개 나란히 놓이고 색과 배경도 다양합니다. 중간 미팅 때의 방식은 팔레트가 하나라고 보고 규격 치수로 포켓을 찾았기 때문에, 팔레트 두 개가 붙어 있으면 포켓과 팔레트 사이 틈을 포켓으로 잘못 잡을 수 있었습니다. 그래서 세 단계로 바꿨습니다. 먼저 Isaac에서 색과 조명을 무작위로 바꾼 8,160 장면으로 학습한 YOLO 인스턴스 분할 모델이 팔레트를 하나씩 나눕니다. 다음으로 나눈 팔레트마다 깊이 영상에 규격 치수를 맞춰 포켓 위치와 방향을 구합니다. 마지막으로 작업 지시가 정한 구역 안에서 대상을 고르고, 주행하는 동안 여러 프레임에 걸쳐 같은 팔레트를 계속 추적합니다. 지시가 없으면 접근할 수 있는 가장 가까운 팔레트를 고르고, 애매하면 운용 콘솔에서 운용자가 고릅니다. 왼쪽이 지게차 카메라, 오른쪽이 같은 실행을 위에서 본 장면입니다. (전환)
+팔레트 인식입니다. 현장에는 팔레트가 여러 개 나란히 놓이고 색과 배경도 다양합니다. 중간 미팅 때의 방식은 팔레트가 하나라고 보고 규격 치수로 포켓을 찾았기 때문에, 팔레트 두 개가 붙어 있으면 포켓과 팔레트 사이 틈을 포켓으로 잘못 잡을 수 있었습니다. 그래서 세 단계로 바꿨습니다. 먼저 Isaac에서 색과 조명을 무작위로 바꾼 8,160 장면으로 학습한 YOLO 인스턴스 분할 모델이 팔레트를 하나씩 나눕니다. 다음으로 나눈 팔레트마다 깊이 영상에 규격 치수를 맞춰 포켓 위치와 방향을 구합니다. 마지막으로 작업 지시가 정한 구역 안에서 대상을 고르고, 주행하는 동안 여러 프레임에 걸쳐 같은 팔레트를 계속 추적합니다. 지시가 없으면 접근할 수 있는 가장 가까운 팔레트를 고르고, 애매하면 운용 콘솔에서 운용자가 고릅니다. 왼쪽이 지게차 카메라, 오른쪽이 같은 실행을 위에서 본 장면으로, 대상을 다시 관측한 뒤 포크를 넣기까지입니다. 이 실행은 측면 구조 확인을 켜고 돌려서, 그 앞의 측면 확인 주행은 잘라 냈습니다. (전환)
 
 [Sources]
 영상: Isaac Sim 지게차 카메라와 상부 시점 (이번 렌더)
 학습 제안기: YOLO11s-seg, Isaac 합성 8,160 장면(색 · 조명 무작위), dev 팀 잡음 재현율 98.6 %: lightminn/forklift main PR #57 (6853ca1)
 추적 · 융합 evaluation_i: 정체 오류 0, 유지 98.8 %, 융합 20 mm · 2° 거리 1.3–1.5 m (oracle 기하 · CPU 리그): lightminn/forklift main PR #51 (531f92f)
 대상 선택 = 작업 지시 구역 + 자율 보완(가장 가까운 접근 가능), 애매하면 콘솔 선택: lightminn/forklift main docs/design/2026-10-15-pallet-recognition-generality.md
-dk_epal_random_1_s0: riib random_1, learned 원거리 인식 · SLAM · BOTTOM_DECK=auto, --robot-camera · VIEWS=quarter,chase: ws1 /home/projects/forklift/test_runs/deck14_3c8cdc79/ (Isaac 묶음 잡 23495, 스냅숏 deck14_3c8cdc79 = main 3c8cdc79)
+dk_epal_random_1_s0: riib random_1, learned 원거리 인식 · SLAM · BOTTOM_DECK=auto, --robot-camera · VIEWS=quarter,chase; 영상은 원본 106.7–139.0 s(옆면 검사 뒤 2차 관측 → 삽입 완료 136.3 s 뒤), 옆면 검사 25.0–106.7 s 는 생략: ws1 /home/projects/forklift/test_runs/deck14_3c8cdc79/ (Isaac 묶음 잡 23495, 스냅숏 deck14_3c8cdc79 = main 3c8cdc79)
 [/Sources]" style="background:#fff">
 <x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="09  소프트웨어 · 다중 팔레트 인식과 추적"><div class="slide-body">
 <h2 class="headline">인스턴스 분할과 규격 정합으로 다중 팔레트 중 대상 선택 · 추적</h2>
 <div class="rc14 grow">
-<figure class="shot rc14a"><video class="media" src="assets/dk10_cam.mp4" poster="assets/dk10_cam_poster.jpg" autoplay loop muted playsinline aria-label="지게차 카메라 시점. 여러 팔레트가 보이는 장면에서 대상 팔레트로 다가감"></video><figcaption>선택된 대상 팔레트를 추적하며 접근하는 과정 (카메라 시점)</figcaption></figure>
-<figure class="shot rc14b"><video class="media" src="assets/dk10_top.mp4" poster="assets/dk10_top_poster.jpg" autoplay loop muted playsinline aria-label="같은 실행을 위에서 본 장면. 흩어진 팔레트 가운데 하나로 접근해 집음"></video><figcaption>선택된 대상 팔레트로 접근하는 주행 경로 (상부 시점)</figcaption></figure>
+<figure class="shot rc14a"><video class="media" src="assets/dk10_cam.mp4" poster="assets/dk10_cam_poster.jpg" autoplay loop muted playsinline aria-label="지게차 카메라 시점. 옆면 검사를 마친 뒤 대상 팔레트를 다시 관측하고 다가가 포크를 넣음"></video><figcaption>재관측 후 포크 삽입 (카메라 시점, 측면 확인 구간 제외)</figcaption></figure>
+<figure class="shot rc14b"><video class="media" src="assets/dk10_top.mp4" poster="assets/dk10_top_poster.jpg" autoplay loop muted playsinline aria-label="같은 실행을 위에서 본 장면. 재관측 지점에서 정렬선으로 옮긴 뒤 곧게 들어가 포크를 넣음"></video><figcaption>재관측 후 삽입 주행 (상부 시점, 측면 확인 구간 제외)</figcaption></figure>
 <div class="stack rc14r"><table class="comparison h7 rct14"><tr><th>단계</th><th>방법</th></tr><tr><td>인스턴스 분할</td><td>합성 8,160장면 YOLO 분리 · 재현율 98.6 %</td></tr><tr><td>규격 치수 정합</td><td>분리된 깊이 영역에 EPAL 6 규격 정합</td></tr><tr><td>대상 선택 · 추적</td><td>지시 구역 내 다중 프레임 추적 (뒤바뀜 0)</td></tr></table>
 <div class="lgd7"><span class="lg"><span class="sw ln" style="background:#0d73ff"></span>접근 경로</span><span class="lg"><span class="sw ln" style="background:#ffa60a"></span>운반 경로</span><span class="lg"><span class="sw ln" style="background:#8c33d9"></span>복귀 경로</span><span class="lg"><span class="sw ring" style="border-color:#22e022"></span>하역 위치</span></div></div>
 </div>
@@ -213,22 +213,24 @@ dk_epal_random_1_s0: riib random_1, learned 원거리 인식 · SLAM · BOTTOM_D
 </div></x-import>
 </section>
 
-<section data-label="밑판 없는 팔레트와 선반" data-screen-label="11" data-duration="60" data-speaker-notes="권장 60초
+<section data-label="밑판 없는 팔레트 인식과 이송" data-screen-label="11" data-duration="60" data-speaker-notes="권장 60초
 
-밑판 없는 팔레트와 선반의 구별입니다. 현장에는 다리 아홉 개짜리 겹쳐 쌓는 플라스틱 팔레트처럼 밑판이 없는 팔레트도 있어서 이것도 집는 대상으로 정했습니다. 문제는 입구 쪽 앞면만 보면 선반도 밑판 없는 팔레트와 비슷하게 보인다는 점입니다. 그래서 멀리서 인식한 뒤 팔레트 양 옆면으로 가서 옆면을 찍고, 양쪽 모두 블록 줄이 보이면 팔레트로 인정합니다. 밑판은 있어도 되고 없어도 됩니다. 옆면이 깊이 방향으로 막혀 있으면 선반으로 보고 거부합니다. 일반 팔레트와 밑판 없는 팔레트는 모두 옆면을 확인한 뒤 집어 옮겼고, 선반은 멀리서부터 받침 구조를 확인하지 못해 팔레트로 받아들이지 않았고 포크를 넣으려 하지 않았습니다. 옆면을 보러 가는 만큼 한 사이클이 약 50퍼센트 길어지는데, 지금은 자율 동작을 먼저 확보하고 속도는 나중에 줄일 계획입니다. (전환)
+밑판 없는 팔레트입니다. 현장에는 다리 아홉 개짜리 겹쳐 쌓는 플라스틱 팔레트처럼 밑판이 없는 팔레트도 있어서 이것도 집는 대상으로 정했습니다. 근거리에서 포켓을 확인할 때 밑판 높이는 보지 않기 때문에, 밑판이 없어도 팔레트로 받아들이고 일반 팔레트와 같은 방식으로 집어 옮깁니다. 영상은 밑판 없는 팔레트를 집어 하역 구역까지 옮기고 돌아오는 실행입니다. 이 실행은 팔레트 양 측면을 찍어 블록 줄을 확인하는 측면 구조 확인을 켜고 돌려서, 앞부분에 측면을 보러 가는 주행이 있습니다. 이 확인은 과제나 현장 요구가 아니고 한 사이클이 73에서 86초 길어지기 때문에, 기본 동작에서는 빼고 선택 기능으로 둘 예정입니다. 확인을 끈 실행에서도 밑판 없는 팔레트를 세 번 모두 집어 사이클을 마쳤습니다. (전환)
 
 [Sources]
 영상: Isaac Sim (이번 렌더)
-결론 표: S+ line_2_m_side · random_1_m_side 각 3/3 두 면 present → 완주, S+g grounded 3/3 두 면 absent → 허가 → 완주, S− shelf_closed 3/3 원거리 support_unverified · 삽입 전환 없음; 완주 사이클 +73.2–86.5 s(약 +50 %): lightminn/forklift main docs/validation/2026-11-19-bottom-deck-structure-isaac.md
-밑판 없는 팔레트는 집는 대상, 음성은 선반 · 받침대 등: lightminn/forklift main docs/decisions/0004 D6 (2026-10-27 개정)
-dk_grounded_random_1_s0(grounded, quarter · chase · robot-camera) · dk_shelf_random_2_s0(shelf_closed, quarter): ws1 /home/projects/forklift/test_runs/deck14_3c8cdc79/ (Isaac 묶음 잡 23495, 스냅숏 deck14_3c8cdc79 = main 3c8cdc79)
+structure 결론 표: S+ line_2_m_side · random_1_m_side 각 3/3 두 면 present → 완주, S+g grounded 3/3 두 면 absent → 허가 → 완주; 완주 사이클 +73.2–86.5 s(약 +50 %): lightminn/forklift main docs/validation/2026-11-19-bottom-deck-structure-isaac.md
+Isaac 검사 끔 대조(979dcd3, learned 원거리 인식, seed 0–2): grounded 3/3 집어 사이클 완료(이전 버전): lightminn/forklift main docs/validation/2026-10-20-bottom-deck-side-evidence.md
+밑판 없는 팔레트는 집는 대상: lightminn/forklift main docs/decisions/0004 D6 (2026-10-27 개정)
+밑판 structure 검사는 기본에서 끄고 옵션으로만 남김(과제 · 회사 요구가 아니고, 거르려던 닫힌 받침대는 현장에서 흔하지 않음); 코드 기본값 전환은 아직: 사용자 결정 (총괄 전달, 2026-12-03)
+riib NEAR=on: --near-capture-lower waive — 하부(밑판 높이) 띠를 관문으로 보지 않음: 근거리 관문
+dk_grounded_random_1_s0(grounded, BOTTOM_DECK=auto → structure, quarter 영상): ws1 /home/projects/forklift/test_runs/deck14_3c8cdc79/ (Isaac 묶음 잡 23495, 스냅숏 deck14_3c8cdc79 = main 3c8cdc79)
 [/Sources]" style="background:#fff">
-<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="10  소프트웨어 · 밑판 없는 팔레트와 선반"><div class="slide-body">
-<h2 class="headline">양 옆면 구조 검사로 밑판 없는 팔레트는 적재, 선반은 삽입 거부</h2>
-<div class="rc14 grow">
-<figure class="shot rc14a"><video class="media" src="assets/dk11_grounded.mp4" poster="assets/dk11_grounded_poster.jpg" autoplay loop muted playsinline aria-label="밑판 없는 팔레트 장면. 지게차가 팔레트 양 옆면을 차례로 본 뒤 정면으로 돌아와 포크를 넣고 들어 옮김"></video><figcaption>양 옆면 블록 확인 후 밑판 없는 팔레트 적재 · 이송</figcaption></figure>
-<figure class="shot rc14b"><video class="media" src="assets/dk11_shelf.mp4" poster="assets/dk11_shelf_poster.jpg" autoplay loop muted playsinline aria-label="선반이 놓인 장면. 지게차가 여러 관측 지점에서 선반을 보지만 접근하지 않고 멈춤"></video><figcaption>선반을 팔레트로 오인하지 않고 삽입을 거부하는 장면</figcaption></figure>
-<div class="stack rc14r"><table class="comparison h7 bd14"><tr><th>대상</th><th>판단 근거</th><th>결과</th></tr><tr><td>일반 팔레트 (EPAL 6)</td><td>양 옆면 블록 줄 확인</td><td>옆면 확인 후 이송 완주</td></tr><tr><td>밑판 없는 팔레트</td><td>양 옆면 블록 줄 확인 (밑판 무관)</td><td>옆면 확인 후 이송 완주</td></tr><tr><td>선반</td><td>원거리 받침 구조 미확인</td><td>거부 (삽입 시도 0)</td></tr></table>
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="10  소프트웨어 · 밑판 없는 팔레트 인식과 이송"><div class="slide-body">
+<h2 class="headline">근거리 확인에서 밑판 높이를 제외해 밑판 없는 팔레트도 인식하고 이송</h2>
+<div class="bt14 grow">
+<figure class="shot bt14a"><video class="media" src="assets/dk11_grounded.mp4" poster="assets/dk11_grounded_poster.jpg" autoplay loop muted playsinline aria-label="밑판 없는 팔레트 장면. 지게차가 팔레트 양 옆면을 차례로 본 뒤 정면으로 돌아와 포크를 넣고 들어 하역 구역으로 옮김"></video><figcaption>밑판 없는 팔레트 적재와 이송 완주 (측면 구조 확인 주행 포함)</figcaption></figure>
+<div class="stack bt14r"><table class="comparison h7 bd14"><tr><th>구분</th><th>확인 방식</th><th>결과와 운용</th></tr><tr><td>일반 팔레트 (EPAL 6)</td><td>근거리 확인</td><td>적재와 이송 완주</td></tr><tr><td>밑판 없는 팔레트</td><td>밑판 높이 제외 확인</td><td>측면 확인 없이도 이송 완주</td></tr><tr><td>측면 구조 확인 (선택 기능)</td><td>양 측면 블록 줄 확인</td><td>기본 제외 예정, 1사이클 시간 73–86 s 증가</td></tr></table>
 <div class="lgd7"><span class="lg"><span class="sw ln" style="background:#0d73ff"></span>접근 경로</span><span class="lg"><span class="sw ln" style="background:#ffa60a"></span>운반 경로</span><span class="lg"><span class="sw ln" style="background:#8c33d9"></span>복귀 경로</span><span class="lg"><span class="sw ring" style="border-color:#22e022"></span>하역 위치</span></div></div>
 </div>
 
@@ -383,16 +385,16 @@ README 개정 6(2026-12-02, KTH 세트 출력 뒤); render_kth_assembly.png 왼�
 
 <section data-label="확인 요청 사항" data-screen-label="19" data-duration="60" data-speaker-notes="권장 60초
 
-마지막으로 여쭙고 싶은 것이 다섯 가지 있습니다. 첫째, 실제 차량으로 시연할 시나리오를 어느 것으로 하면 좋을지입니다. 실차는 일자 배치처럼 단순한 장면부터 시작하려고 합니다. 둘째, 하역 위치 보정에 쓰는 LiDAR 높이의 표지를 실제 현장 하역 칸에 둘 수 있는지입니다. 셋째, 시연에 쓸 컨베이어의 실제 높이가 얼마인지, 그리고 높이를 줄여서 시연해도 되는지입니다. 넷째, 현장 자료를 공유받을 수 있는지와 Gemini 335 카메라 대여가 가능한지입니다. 다섯째, 과제 이후에도 이어서 협력할 방향을 함께 논의할 수 있는지입니다. 이상으로 발표를 마치겠습니다. 질문 있으시면 해 주시기 바랍니다.
+마지막으로 여쭙고 싶은 것이 다섯 가지 있습니다. 첫째, 실제 차량으로 시연할 시나리오를 어느 것으로 하면 좋을지입니다. 실차는 일자 배치처럼 단순한 장면부터 시작하려고 합니다. 둘째, 하역 위치 보정에 쓰는 LiDAR 높이의 표지를 실제 현장 하역 칸에 둘 수 있는지입니다. 셋째, 시연에 쓸 컨베이어의 실제 높이가 얼마인지, 그리고 높이를 줄여서 시연해도 되는지입니다. 넷째, 현장 자료를 공유받을 수 있는지입니다. 다섯째, 과제 이후에도 이어서 협력할 방향을 함께 논의할 수 있는지입니다. 이상으로 발표를 마치겠습니다. 질문 있으시면 해 주시기 바랍니다.
 
 [Sources]
 표: 리보틱스에 확인할 사항
-시연 시나리오 메일(2026-10-19)의 Gemini 335 대여 제안 · 컨베이어 높이: 이 저장소 week-08 (8주차)
+시연 시나리오 메일(2026-10-19)의 컨베이어 높이; Gemini 335 카메라 대여는 회사가 해 주기로 해 질문에서 뺌(총괄 전달, 2026-12-03): 이 저장소 week-08 (8주차)
 하역 칸 LiDAR 높이 표지 — 실차 현장 설치는 리보틱스 확인 사항: lightminn/forklift main PR #99
 [/Sources]" style="background:#fff">
 <x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="18  질의응답 · 확인 요청 사항"><div class="slide-body">
 <h2 class="headline">실차 시연 범위와 현장 환경, 추가 협력 방향을 여쭙니다</h2>
-<table class="comparison h7 qa14"><tr><th>항목</th><th>질문</th></tr><tr><td>실차 시연 범위</td><td>실차 시연은 일자 배치처럼 단순한 시나리오부터 진행해도 될까요?</td></tr><tr><td>하역 구역 표지</td><td>하역 보정용 LiDAR 높이 표지를 실제 현장 하역 구역에 설치할 수 있나요?</td></tr><tr><td>컨베이어 높이</td><td>시연용 컨베이어의 실제 높이는 얼마인가요? 높이를 축소해 진행해도 될까요?</td></tr><tr><td>현장 자료 · 센서</td><td>현장 자료 공유와 Gemini 335 시리즈 카메라 대여가 가능할까요?</td></tr><tr><td>후속 협력 방향</td><td>과제 이후 협력 방향을 논의할 수 있을까요?</td></tr></table>
+<table class="comparison h7 qa14"><tr><th>항목</th><th>질문</th></tr><tr><td>실차 시연 범위</td><td>실차 시연은 일자 배치처럼 단순한 시나리오부터 진행해도 될까요?</td></tr><tr><td>하역 구역 표지</td><td>하역 보정용 LiDAR 높이 표지를 실제 현장 하역 구역에 설치할 수 있나요?</td></tr><tr><td>컨베이어 높이</td><td>시연용 컨베이어의 실제 높이는 얼마인가요? 높이를 축소해 진행해도 될까요?</td></tr><tr><td>현장 자료</td><td>현장 자료를 공유받을 수 있을까요?</td></tr><tr><td>후속 협력 방향</td><td>과제 이후 협력 방향을 논의할 수 있을까요?</td></tr></table>
 
 </div></x-import>
 </section>
