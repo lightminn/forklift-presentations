@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>14주차 자율 지게차 개발</title>
+<link rel="icon" href="data:,">
+<script src="vendor/react.production.min.js"></script><script src="vendor/react-dom.production.min.js"></script><script src="./support.js"></script></head>
+<body><x-dc><helmet><meta name="viewport" content="width=device-width, initial-scale=1"><title>14주차 자율 지게차 개발</title>
+<link rel="stylesheet" href="vendor/uos-slide-template/fonts/fonts.css"><link rel="stylesheet" href="vendor/uos-slide-template/_ds_bundle.css"><link rel="stylesheet" href="vendor/uos-slide-template/styles.css"><link rel="stylesheet" href="deck.css?v=d95c11c65666"><script src="vendor/uos-slide-template/_ds_bundle.js"></script></helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1280" height="720" hint-size="100%,100%">
+<section class="title-section" data-label="개발 진행 보고" data-screen-label="01" data-duration="15" data-speaker-notes="권장 15초
+
+안녕하십니까. 14주차 자율 지게차 개발 진행 상황을 발표할 김광민이라고 합니다. 이번에는 직접 설계한 메인보드로 모터를 처음 돌려 본 결과와, 지도에 없는 물체가 생겼을 때 SLAM 위치 추정이 얼마나 정확한지 시험한 결과를 말씀드리겠습니다. (전환)
+
+[Sources]
+진행 보고
+
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.TitleSlide" hint-size="100%,100%" title="14주차
+자율 지게차 개발" subtitle="팔레트 핸들링 경로 생성 및 제어"></x-import><img class="partner-mark" src="assets/riibotics-logo.png" alt="Riibotics">
+</section>
+
+<section data-label="12주차 이후 진행" data-screen-label="02" data-duration="40" data-speaker-notes="권장 40초
+
+12주차 발표에서 다음 할 일로 세 가지를 말씀드렸습니다. 첫째, 메인보드로 모터와 엔코더를 실제로 돌리는 일은 11월 24일 보드를 조립한 뒤 차체에서 뗀 모터로 진행했고, 2쪽부터 4쪽에서 말씀드리겠습니다. 둘째, 실제 차량으로 직진과 조향, 재출발을 재는 일은 모터를 아직 차체에 달지 않아 하지 못했습니다. 셋째, LiDAR도 아직 연결하지 못했고, 대신 직접 몰면서 스캔을 기록하는 도구를 준비했습니다. 계획에 없던 일로는 보드와 엔코더를 고정할 3D 프린트 부품을 설계했고, SLAM 위치 정확도 시험을 했습니다. (전환)
+
+[Sources]
+표: 12주차에 적은 계획과 지금 상태
+12주차 다음 주 계획 세 줄(실차 측정 · LiDAR 연결 · 모터 구동): presentation week-12/build_deck.py 08 장
+메인보드 V1.0 납땜이 늦어 11-24 에 조립 · 첫 굽기: lightminn/forklift main docs/validation/2026-11-24-arrival-day.md
+수동 주행 스캔 · 바퀴 기록 도구(실제 지도 준비), LiDAR 미연결: lightminn/forklift main docs/plans/2026-12-03-real-survey-map.md
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="01  12주차 이후 진행"><div class="slide-body">
+<h2 class="headline">메인보드 조립 후 모터를 처음 돌렸고 차량 측정과 LiDAR는 다음 단계</h2>
+<table class="comparison h7 st14"><tr><th>12주차 계획</th><th>지금 상태</th><th>쪽</th></tr><tr><td>메인보드로 모터와<br>엔코더 실제 구동</td><td>11월 24일 보드 조립 후<br>차체 밖에서 바퀴·조향 모터 구동</td><td>02–04</td></tr><tr><td>실제 차량 직진과<br>조향·재출발 측정</td><td>미진행, 모터를 차체에 단 뒤<br>바닥 주행과 함께 측정 예정</td><td>07</td></tr><tr><td>LiDAR를 노트북과<br>Jetson에 연결</td><td>연결 전, 수동 주행으로<br>스캔을 기록하는 도구 준비</td><td>07</td></tr><tr><td>계획 외 추가 작업</td><td>3D 프린트 고정 부품 설계·제작<br>SLAM 위치 추정 정확도 시험</td><td>05–06</td></tr></table>
+</div></x-import>
+</section>
+
+<section data-label="메인보드로 모터 구동" data-screen-label="03" data-duration="55" data-speaker-notes="권장 55초
+
+먼저 메인보드입니다. 왼쪽은 팀이 직접 설계한 메인보드의 3D 렌더입니다. 하위 제어 보드 STM32H743을 꽂고 바퀴, 조향, 포크 승강 모터를 이 보드에서 돌립니다. 11월 24일에 부품을 납땜해 조립하고 펌웨어를 처음 올렸습니다. 모터는 아직 차체에 달지 않았기 때문에, 차체에서 뗀 바퀴 모터와 조향 모터 뒤에 엔코더를 붙여 책상 위에서 돌렸습니다. 오른쪽은 이때 쓰는 벤치 화면입니다. 메인보드에 연결된 Jetson이 USB로 펌웨어를 굽고, 노트북 브라우저로 Jetson의 벤치 화면에 접속합니다. 어느 모터를 어떤 방식으로, 얼마나 세게, 몇 초 돌릴지 고르면 돌아가고, 실행할 때마다 기록이 남습니다. 화면은 실제 보드 대신 모의 차량에 연결해 찍은 예시입니다. (전환)
+
+[Sources]
+그림: 메인보드 3D 설계 렌더, 벤치 화면(모의 차량 연결 예시)
+11-24 V1.0 조립(납땜) · 첫 굽기(S0) · 링크 확인: lightminn/forklift main docs/validation/2026-11-24-arrival-day.md
+벤치 콘솔: Jetson 이 USB 로 굽기, 노트북 브라우저 접속, 축 · 방식 · 세기 · 시간 선택, 실행마다 기록: lightminn/forklift main docs/plans/2026-11-27-bench-console.md
+11-30 실제 보드 벤치 콘솔 세션: lightminn/forklift main docs/validation/2026-11-30-bench-console-real-board.md
+h02_board_top.jpg 는 week-09 의 EasyEDA 3D 렌더(설계 렌더, 실물 사진 아님 — 총괄 결정 2026-12-03 실물 사진 받지 않음); s02_bench.png 는 lightminn/forklift main docs/validation/2026-11-28-bench-console-c-browser.md 의 모의 차량 캡처 after_bench_driving.png 를 잘라 씀 — SOURCES.md: 그림
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="02  메인보드로 모터 구동"><div class="slide-body">
+<h2 class="headline">직접 설계한 메인보드를 조립해 벤치 화면으로 바퀴와 조향 모터 첫 구동</h2>
+<div class="bd14 grow">
+<figure class="shot bdf14"><img class="media" src="assets/h02_board_top.jpg" alt="메인보드 V1.0 윗면 3D 렌더. 파란 기판 위쪽에 하위 제어 보드를 꽂는 두 줄 핀 소켓, 아래 가장자리에 모터 단자, 오른쪽에 노란 전원 단자와 큰 코일"><figcaption>메인보드 V1.0 3D 설계 렌더</figcaption></figure>
+<div class="stack bdr14">
+<figure class="shot bdf14 scr14"><img class="media" src="assets/s02_bench.png" alt="브라우저 벤치 화면. 왼쪽에 모터 축과 구동 방식, 세기, 시간을 고르는 칸, 오른쪽에 실행 기록 목록"><figcaption>브라우저 벤치 화면 (모의 차량 연결 예시)</figcaption></figure>
+<ol class="steps14"><li>차체에서 뗀 바퀴 모터와 조향 모터에 엔코더를 붙여 메인보드에 연결</li><li>Jetson이 USB로 펌웨어를 굽고 노트북 브라우저로 벤치 화면에 접속</li><li>모터 축과 구동 방식, 세기, 시간을 골라 돌리고 매 실행을 기록</li></ol>
+</div>
+</div>
+</div></x-import>
+</section>
+
+<section data-label="모터 위치 제어 시험" data-screen-label="04" data-duration="60" data-speaker-notes="권장 60초
+
+다음은 모터 위치 제어 시험입니다. 조향 모터에는 한 바퀴를 4,096으로 나눠 읽는 절대 엔코더를 붙였습니다. 위 막대는 반 바퀴, 즉 2,048만큼 돌린 시험입니다. 목표에 닿자 2,055에서 출력을 끊었는데, 끊은 뒤에도 관성으로 1,450 정도, 약 0.35 바퀴를 더 돌고 멈췄습니다. 출력을 끊기만 해서는 원하는 자리에 세울 수 없다는 뜻입니다. 그래서 목표 자리에서 벗어나면 되밀어 그 자리를 지키는 위치 유지를 따로 시험했고, 10초 동안 끝 오차가 0이었습니다. 바퀴 모터는 전류를 4암페어로 제한한 채 위치를 유지하게 하고, 손으로 모터 축을 꽉 잡아 봤습니다. 12.9초 동안 드라이버 고장이나 과열 보호 동작 없이 버텼고, 손을 놓자 목표 자리로 돌아왔습니다. (전환)
+
+[Sources]
+그림 · 표: 2026-11-30 · 12-02 벤치 측정값
+11-30 측정값 ④ 거리 시험: 조향(M) 목표 2,048 카운트, 2,055 에서 출력 차단, 그 뒤 약 1,450 카운트(약 0.35 회전) 더 돎; ⑥ 위치 유지 10 s, 끝 오차 0: lightminn/forklift main docs/validation/2026-11-30-bench-console-real-board.md
+바퀴(L) 위치 유지 중 손으로 축을 잡음: 전류 제한 4 A, 12.9 s, FAULT 0 · 과열 정지(TSD) 0 · driver_status 0xC0, 놓자 목표로 복귀: 12-02 측정값 (총괄 기록 · week-15 16 장과 같은 출처)
+측정값으로 그린 막대(0–4,096 눈금, 파랑 = 출력으로 돈 구간, 주황 = 차단 뒤 관성) — 시간 기록 그래프가 아님(11-30 기록에는 움직이는 중 카운트가 없음): 그림
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="03  모터 위치 제어 시험"><div class="slide-body">
+<h2 class="headline">출력만 끊으면 약 0.35 바퀴 더 돌고, 위치 유지는 4 A 제한에서 버티고 복귀</h2>
+<div class="stack cs14"><p class="panel-h">조향 모터 반 바퀴 이동 (한 바퀴 4,096)</p><svg class="diagram cst14" viewBox="0 0 1160 150" role="img" aria-label="조향 모터 엔코더 눈금 0부터 4,096까지의 막대. 0에서 2,055까지 파랑, 목표 2,048에 검은 세로선, 2,055에서 출력을 끊은 뒤 약 3,505까지 주황으로 더 돈 구간"><g font-family="var(--uos-font)"><rect x="40" y="58" width="1080" height="30" rx="4" fill="#e6eaef"/><rect x="40" y="58" width="541.8" height="30" rx="4" fill="#2f74c0"/><rect x="581.8" y="58" width="382.3" height="30" fill="#d9822b"/><line x1="580.0" y1="44" x2="580.0" y2="102" stroke="#1b1f24" stroke-width="3"/><text x="580.0" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#1b1f24">목표 2,048</text><text x="581.8" y="126" text-anchor="middle" font-size="21" font-weight="700" fill="#2f74c0">출력 차단 2,055</text><line x1="964.2" y1="44" x2="964.2" y2="92" stroke="#d9822b" stroke-width="3"/><text x="964.2" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#d9822b">멈춤 (+약 1,450)</text><text x="40" y="126" text-anchor="start" font-size="18" fill="#3c4650">0</text><text x="1120" y="126" text-anchor="end" font-size="18" fill="#3c4650">4,096</text></g></svg></div>
+<table class="comparison h7 ps14"><tr><th>대상</th><th>시험 방법</th><th>결과</th></tr><tr><td>조향 모터<br>절대 엔코더</td><td>반 바퀴 돌린 뒤 출력을 끊음<br>위치 유지는 따로 시험<br>(목표 자리로 되밀어 지킴)</td><td>끊은 뒤 약 0.35 바퀴 더 돎<br>위치 유지 10초 동안 끝 오차 0</td></tr><tr><td>바퀴 모터<br>바퀴 엔코더</td><td>4 A 전류 제한 상태에서<br>위치 유지 중 손으로<br>모터 축을 꽉 잡음</td><td>과열·고장 없이 12.9초 버팀<br>손을 놓자 목표 자리로<br>그대로 복귀</td></tr></table>
+</div></x-import>
+</section>
+
+<section data-label="바퀴 모터 속도와 한도" data-screen-label="05" data-duration="55" data-speaker-notes="권장 55초
+
+다음은 바퀴 모터 속도입니다. 엔코더 값이 한 번에 너무 크게 바뀌면 잘못 읽은 것으로 보고 버리는데, 이 한도를 주행 속도 상한에서 추정해 모터축 기준 초당 153바퀴로 두고 있었습니다. 그런데 출력을 0.74쯤으로 올리자 엔코더 값이 멈췄고, 그때 속도가 이 한도에 가까웠습니다. 그래서 바퀴 모터 하나를 부하 없이 직접 돌려 재 보니, 12볼트에서 출력 0.49일 때 초당 93바퀴, 최대 출력일 때 199.9바퀴였습니다. 배터리를 완충하면 13볼트라서 216.6바퀴로 환산했고, 여기에 1.25배 여유를 둬 새 한도를 271바퀴로 올렸습니다. 감속 뒤 바퀴 기준으로는 초당 21.3라디안이고, 같은 모터인 반대쪽 바퀴에도 같은 값을 넣었습니다. 주행할 때의 바퀴 속도 상한 8라디안은 그대로 둡니다. (전환)
+
+[Sources]
+그림: 2026-12-02 벤치 측정값(무부하)과 환산
+12-02 측정값: L 단독 · 무부하 · 12 V(구두 확인), duty 1.0 최고 199.9 rev/s(정상 198–199), duty 0.49 93 rev/s; 13 V 환산 216.6, × 1.25 → 바퀴 21.3 rad/s ≈ 모터축 271 rev/s(감속비 80 은 추정); 옛 점프 문턱 약 153 rev/s(1 ms 에 약 627 카운트); duty 0.74 부근부터 wheel_count 정지(그때 약 148 rev/s, 원인은 해석); R 은 재지 않고 L 값 적용(사용자 판단); wheel_rate_limit 8 rad/s 그대로: lightminn/forklift main docs/validation/2026-12-02-encoder-jump-limit-bench.md
+측정값 막대(파랑 실측, 연파랑 13 V 환산, 주황 새 한도, 빨간 점선 이전 한도): 그림
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="04  바퀴 모터 속도와 한도"><div class="slide-body">
+<h2 class="headline">최고 199.9 rev/s를 실측해 엔코더 허용 한도를 271 rev/s로 상향</h2>
+<div class="sp14 grow">
+<div class="stack spc14"><p class="panel-h">모터축 초당 회전수 (rev/s)</p><svg class="diagram spd14" viewBox="0 0 780 300" role="img" aria-label="모터축 초당 회전수 가로 막대. 듀티 0.49 실측 93, 12 V 듀티 1.0 무부하 199.9, 배터리 만충 13 V 환산 216.6, 새 한도 (여유 1.25배) 271. 이전 추정 한도 153에 빨간 점선"><g font-family="var(--uos-font)"><text x="250" y="69.0" text-anchor="end" font-size="19" fill="#1b1f24">듀티 0.49 실측</text><rect x="262" y="44" width="136.4" height="36" rx="3" fill="#2f74c0"/><text x="406.4" y="69.0" font-size="20" font-weight="700" fill="#1b1f24">93</text><text x="250" y="131.0" text-anchor="end" font-size="19" fill="#1b1f24">12 V 듀티 1.0 무부하</text><rect x="262" y="106" width="293.2" height="36" rx="3" fill="#2f74c0"/><text x="563.2" y="131.0" font-size="20" font-weight="700" fill="#1b1f24">199.9</text><text x="250" y="193.0" text-anchor="end" font-size="19" fill="#1b1f24">배터리 만충 13 V 환산</text><rect x="262" y="168" width="317.7" height="36" rx="3" fill="#8fb3dc"/><text x="587.7" y="193.0" font-size="20" font-weight="700" fill="#1b1f24">216.6</text><text x="250" y="255.0" text-anchor="end" font-size="19" fill="#1b1f24">새 한도 (여유 1.25배)</text><rect x="262" y="230" width="397.5" height="36" rx="3" fill="#d9822b"/><text x="667.5" y="255.0" font-size="20" font-weight="700" fill="#1b1f24">271</text><line x1="486.4" y1="32" x2="486.4" y2="278" stroke="#d64541" stroke-width="3" stroke-dasharray="8 6"/><text x="486.4" y="24" text-anchor="middle" font-size="19" font-weight="700" fill="#d64541">이전 추정 한도 153</text><line x1="262" y1="36" x2="262" y2="274" stroke="#8c97a3" stroke-width="2"/></g></svg></div>
+<div class="stack spn14"><p>듀티 0.74부터 엔코더 값이 멈췄고 속도는 튄 값을 버리는 이전 한도 부근</p><p>새 한도 바퀴 21.3 rad/s를 양쪽에 적용했고 주행 상한 8 rad/s는 유지</p></div>
+</div>
+</div></x-import>
+</section>
+
+<section data-label="3D 프린트 부품" data-screen-label="06" data-duration="45" data-speaker-notes="권장 45초
+
+모터를 차체에 달려면 보드와 엔코더를 고정할 부품이 필요해서 3D 프린트 부품 세 가지를 설계했습니다. 왼쪽은 Jetson과 메인보드를 겹쳐 거는 거치대입니다. 메인보드에 나사 구멍이 없어 걸쇠로 잡고, 80밀리미터 팬을 달았습니다. 가운데는 모터 뒤에 엔코더 보드를 붙이는 마운트로, 바퀴 모터용과 조향·승강 모터용 두 가지입니다. 선이 이미 납땜돼 있어 옆에서 링을 끼우고, 모터 통풍 구멍에 걸리는 키로 돌지 않게 했습니다. 오른쪽은 지름 10밀리미터 조향축 끝에 자석을 고정하는 캡으로, 구멍 지름을 세 가지로 출력해 맞는 것을 고릅니다. 그림은 모두 설계 렌더입니다. (전환)
+
+[Sources]
+그림: 3D 프린트 부품 설계 렌더
+Jetson · 메인보드 거치대(걸쇠, 80 mm 팬), render_assembly_iso_fan_side.png: lightminn/forklift main artifacts/cad/driver-fan-mount/
+mt = MT_DS V1.1.0(바퀴 L/R), kth = KTH_Enc V1.1.2(조향 M / 승강 H); 링 두 조각을 옆에서 끼움, 통풍 구멍 키로 회전 방지, render_kth_assembly.png: lightminn/forklift main artifacts/cad/rs550-encoder-mount/README.md
+10 mm 조향축 자석 캡, 구멍 지름 3 종 출력, render_cap_fit_plate.png: lightminn/forklift main artifacts/cad/steer-shaft-magnet-cap/
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="05  3D 프린트 부품"><div class="slide-body">
+<h2 class="headline">보드와 모터, 엔코더를 고정할 3D 프린트 부품 3종 설계 렌더</h2>
+<div class="pts14 grow">
+<div class="pt14"><figure class="shot"><img class="media" src="assets/h17_stack.png" alt="Jetson과 메인보드를 위아래로 겹쳐 거는 거치대 3D 렌더, 옆면에 80 mm 팬"></figure><h3>Jetson·메인보드 거치대</h3><p>나사 구멍 없는 메인보드를 걸쇠로 고정하고 80 mm 팬 장착</p></div>
+<div class="pt14"><figure class="shot"><img class="media" src="assets/h17_encoder.png" alt="원통형 모터 뒤에 끼운 링 두 조각과 엔코더 보드 3D 렌더"></figure><h3>RS-550 모터 엔코더 마운트</h3><p>옆에서 끼우고 통풍 구멍 키로 회전 방지, 바퀴용과 조향·승강용 2종</p></div>
+<div class="pt14"><figure class="shot"><img class="media" src="assets/h17_cap.png" alt="조향축 끝에 끼우는 자석 고정 캡 3D 렌더"></figure><h3>조향축 자석 고정 캡</h3><p>10 mm 조향축 끝에 끼우며 구멍 지름 3종을 출력해 선정</p></div>
+</div>
+</div></x-import>
+</section>
+
+<section data-label="SLAM 위치 정확도" data-screen-label="07" data-duration="65" data-speaker-notes="권장 65초
+
+다음은 SLAM 위치 정확도 시험입니다. 실제로는 지도를 만든 뒤에 짐이나 물건이 놓이는 일이 많습니다. 그래서 Isaac Sim에서 먼저 지도를 만들고, 그 지도에 없는 높이 1.5미터 상자 네 개를 놓은 뒤 같은 임무를 돌려, SLAM이 추정한 위치를 시뮬레이터의 실제 위치와 비교했습니다. 팔레트를 일자로 놓은 장면과 무작위로 놓은 장면에서 상자가 없을 때와 있을 때를 각각 네 번씩 돌렸고, 한 번에 약 113미터를 주행했습니다. 무작위 장면에 상자를 놓은 네 번은 두 번째 임무가 멈춰 약 60미터만 달렸습니다. 그래프는 주행 중 가장 컸던 위치 오차입니다. 상자가 없을 때 7.1센티미터와 5.0센티미터, 상자를 놓았을 때 6.2센티미터와 4.8센티미터로, 상자 때문에 커지지 않았습니다. 같은 조건끼리 짝을 지어 오차의 90번째 백분위수를 비교해도 변화가 0.8센티미터 줄거나 0.3센티미터 늘어난 범위로, 여덟 짝 모두 1센티미터 안이었습니다. (전환)
+
+[Sources]
+그림: Isaac Sim 위치 추정 오차(2026-11-30 시험)
+N(상자 없음) · O(지도에 없는 상자 4 개, 0.6 × 0.6 × 1.5 m) × line_m · random_m × seed 0–3, Isaac, 조사 지도 위 위치 추정(team_spec_quantized): lightminn/forklift main docs/validation/2026-11-30-slam-loc-accuracy.md
+세션별 applied position_max: N line 7.14 / 6.39 / 7.14 / 5.83, O line 5.45 / 5.89 / 6.21 / 5.31, N random 4.29 / 5.02 / 4.40 / 4.21, O random 4.78 / 4.24 / 4.27 / 4.30 cm → 장면별 최대 7.1 · 6.2 · 5.0 · 4.8; 바퀴 회전만 계산(odometry) 최대는 N 세션의 62.3 · 82.3 cm; path_m N · O line 약 111–114 m, N random 약 113 m, O random 약 60 m(두 번째 임무 멈춤, 원인 미확인); 짝별 p90 변화(O − N) −0.81 ~ +0.29 cm, 문턱 1 cm, 8/8 안: lightminn/forklift main docs/validation/2026-11-30-slam-loc-accuracy/results/compact.json
+최대 오차는 네 세션 중 가장 큰 값, O random 은 짧은 주행(약 60 m)의 값: 그림
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="06  SLAM 위치 정확도"><div class="slide-body">
+<h2 class="headline">지도를 만든 뒤 상자를 새로 놓아도 SLAM 위치 추정이 흔들리지 않음</h2>
+<p class="slin14">Isaac Sim에서 미리 만든 지도로 약 113 m를 주행하며 지도에 없는 상자를 놓고 실제 위치와 비교</p>
+<div class="sl14 grow">
+<div class="stack slc14"><p class="panel-h">주행 중 최대 위치 오차 (cm)</p><svg class="diagram slm14" viewBox="0 0 560 270" role="img" aria-label="주행 중 최대 위치 오차 막대그래프, 단위 cm. 팔레트 일자 배치: SLAM 상자 없음 7.1, 지도에 없는 상자 6.2, 바퀴 회전만 계산 62. 팔레트 무작위 배치: SLAM 상자 없음 5, 지도에 없는 상자 4.8, 바퀴 회전만 계산 82"><g font-family="var(--uos-font)"><line x1="20" y1="220" x2="550" y2="220" stroke="#8c97a3" stroke-width="2"/><rect x="50" y="206.6" width="62" height="13.4" rx="3" fill="#2f74c0"/><text x="81.0" y="198.6" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1f24">7.1</text><rect x="122" y="208.3" width="62" height="11.7" rx="3" fill="#d9822b"/><text x="153.0" y="200.3" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1f24">6.2</text><rect x="194" y="102.9" width="62" height="117.1" rx="3" fill="#9aa3ad"/><text x="225.0" y="94.9" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1f24">62</text><text x="153.0" y="250" text-anchor="middle" font-size="19" font-weight="700" fill="#1b1f24">팔레트 일자 배치</text><rect x="320" y="210.6" width="62" height="9.4" rx="3" fill="#2f74c0"/><text x="351.0" y="202.6" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1f24">5.0</text><rect x="392" y="210.9" width="62" height="9.1" rx="3" fill="#d9822b"/><text x="423.0" y="202.9" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1f24">4.8</text><rect x="464" y="65.1" width="62" height="154.9" rx="3" fill="#9aa3ad"/><text x="495.0" y="57.1" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1f24">82</text><text x="423.0" y="250" text-anchor="middle" font-size="19" font-weight="700" fill="#1b1f24">팔레트 무작위 배치</text></g></svg><div class="lgd7"><span class="lg"><span class="sw" style="background:#2f74c0"></span>SLAM (상자 없음)</span><span class="lg"><span class="sw" style="background:#d9822b"></span>SLAM (지도에 없는 상자)</span><span class="lg"><span class="sw" style="background:#9aa3ad"></span>바퀴 회전만 계산</span></div></div>
+<div class="stack slr14"><p class="note12">대부분 시간의 오차 변화는 −0.8 ~ +0.3 cm로 두 장면 모두 1 cm 안</p></div>
+</div>
+</div></x-import>
+</section>
+
+<section data-label="다음 계획" data-screen-label="08" data-duration="40" data-speaker-notes="권장 40초
+
+다음 계획입니다. 바퀴 속도 제어를 벤치에서 시험하고 있고, 모터를 차체에 단 뒤 바닥에서 직진과 조향을 차의 센서와 줄자로 재겠습니다. 포크 승강은 바닥에 닿는 것을 감지해 기준 높이를 잡는 기능을 벤치 화면에 넣었고, 실물로 시험한 뒤 팔레트를 집고 놓는 높이에 맞춰 포크를 올리고 내리겠습니다. 지도는 LiDAR를 연결한 뒤 실제 공간을 직접 몰면서 만들고, 출발 자리를 지도에 등록하겠습니다. 방향 추정은 D435i 카메라 안의 자이로로 보정하는 방법을 시뮬레이션에서 비교하고 있습니다. 이것들을 붙여 12월 중 실제 차량으로 운반 임무를 하는 것이 목표입니다. 이상으로 발표를 마치겠습니다. 질문 있으시면 해 주시기 바랍니다.
+
+[Sources]
+표: 다음 계획
+승강 바닥 감지 원점 잡기, 벤치 화면 구현 · 실물 시험 전: lightminn/forklift main docs/plans/2026-12-03-lift-homing-bench-procedure.md
+수동 주행 스캔 · 바퀴 기록 → 실제 지도 · 출발 자리: lightminn/forklift main docs/plans/2026-12-03-real-survey-map.md
+D435i 자이로 방향 보정 시뮬 비교 진행 중(결과 전): lightminn/forklift main docs/plans/2026-12-02-gyro-g4-measurement.md
+12 월 중 실제 차량 운반 임무 목표, 06 · 09 후보 장을 이 표로 접음: 총괄 (2026-12-03)
+[/Sources]" style="background:#fff">
+<x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="07  다음 계획"><div class="slide-body">
+<h2 class="headline">바닥 주행과 포크 승강, LiDAR 지도를 붙여 12월 중 실제 차량으로 운반</h2>
+<table class="comparison h7 pl14"><tr><th>구분</th><th>지금 → 다음</th></tr><tr><td>바닥 주행</td><td>바퀴 속도 제어를 구현해 벤치에서 시험 중<br>→ 모터를 차체에 달고 바닥 직진과 조향을 센서와 줄자로 측정</td></tr><tr><td>포크 승강</td><td>바닥 감지로 원점을 잡는 기능을 벤치 화면에 구현 (실물 시험 전)<br>→ 실물 시험 후 집고 놓는 높이에 맞춘 포크 제어 적용</td></tr><tr><td>지도 작성</td><td>콘솔 수동 주행으로 LiDAR 스캔과 바퀴 기록을 남기는 도구 준비<br>→ LiDAR 연결 후 실제 공간 지도와 출발 자리를 만들어 위치 추정</td></tr><tr><td>방향 보정</td><td>D435i 자이로로 방향 추정을 보정하는 방법을 시뮬레이션에서 비교 중 (결과 전)</td></tr><tr><td>목표</td><td>12월 중 실제 차량으로 운반 임무</td></tr></table>
+</div></x-import>
+</section>
+</x-import></x-dc></body></html>
