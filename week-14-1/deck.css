@@ -804,7 +804,7 @@ video::-webkit-media-controls, video::-webkit-media-controls-enclosure { display
 .comparison.h7.ctt11 td, .comparison.h7.trt11 td, .comparison.h7.cut11 td { padding:14px 10px; vertical-align:middle; }
 .comparison.h7.ctt11 td:first-child, .comparison.h7.trt11 td:first-child, .comparison.h7.cut11 td:first-child { white-space:nowrap; width:auto; color:var(--uos-blue); }
 .comparison.h7.ctt11 b, .comparison.h7.trt11 b { color:var(--uos-blue); }
-.ct11 { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
+.ct11 { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
 .comparison.h7.ctt11 { font-size:19px; }
 .comparison.h7.ctt11 td { padding:14px 8px; }
 .comparison.h7.ctt11 td:last-child { white-space:nowrap; }
@@ -1198,3 +1198,10 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .rc14 > .shot .media { width:100%; height:auto; }
 .cs14 { grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr); gap:16px; align-items:center; }
 .cs14 > .shot .media { width:100%; height:auto; max-height:calc(100% - 56px); object-fit:contain; }
+/* slides without a bottom band: give the freed height to the media (2026-12-03 band pass) */
+.slide-body:not(:has(.takeaway)) .ms14 { grid-template-columns:minmax(0,0.68fr) minmax(0,1.15fr) minmax(0,0.92fr); }
+.slide-body:not(:has(.takeaway)) .vt14 { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+.slide-body:not(:has(.takeaway)) .dl14w { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); }
+.slide-body:not(:has(.takeaway)) .mb14 { grid-template-columns:minmax(0,1.08fr) minmax(0,1.08fr) minmax(0,1fr); }
+.slide-body:not(:has(.takeaway)) .bn14 { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+.slide-body:not(:has(.takeaway)) .cs14 { grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.05fr); gap:12px; }

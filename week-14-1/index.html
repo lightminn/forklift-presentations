@@ -3,7 +3,7 @@
 <link rel="icon" href="data:,">
 <script src="vendor/react.production.min.js"></script><script src="vendor/react-dom.production.min.js"></script><script src="./support.js"></script></head>
 <body><x-dc><helmet><meta name="viewport" content="width=device-width, initial-scale=1"><title>리보틱스 2차 미팅</title>
-<link rel="stylesheet" href="vendor/uos-slide-template/fonts/fonts.css"><link rel="stylesheet" href="vendor/uos-slide-template/_ds_bundle.css"><link rel="stylesheet" href="vendor/uos-slide-template/styles.css"><link rel="stylesheet" href="deck.css?v=0a25a13c5253"><script src="vendor/uos-slide-template/_ds_bundle.js"></script></helmet>
+<link rel="stylesheet" href="vendor/uos-slide-template/fonts/fonts.css"><link rel="stylesheet" href="vendor/uos-slide-template/_ds_bundle.css"><link rel="stylesheet" href="vendor/uos-slide-template/styles.css"><link rel="stylesheet" href="deck.css?v=03505bdb1519"><script src="vendor/uos-slide-template/_ds_bundle.js"></script></helmet>
 <x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1280" height="720" hint-size="100%,100%">
 <section class="title-section" data-label="리보틱스 2차 미팅" data-screen-label="01" data-duration="20" data-speaker-notes="권장 20초
 
@@ -39,7 +39,7 @@
 
 <section data-label="운반 임무 전체" data-screen-label="03" data-duration="60" data-speaker-notes="권장 60초
 
-운반 임무 전체를 먼저 보여 드리겠습니다. 왼쪽 영상은 위치를 알려 주지 않은 채 지게차를 켠 장면입니다. 지게차가 LiDAR로 본 주변을 미리 만든 지도에 맞춰 자기 위치를 스스로 찾고 출발합니다. 오른쪽 영상은 일자로 놓인 팔레트 세 개를 하역 구역으로 차례로 옮기는 장면입니다. 카메라로 팔레트를 인식하고, 장애물을 피하는 경로로 접근해 포크를 넣고, 들어 올려 운반한 뒤 하역하고, 다음 팔레트로 갑니다. 이동하는 동안 위치는 바퀴 오도메트리를 LiDAR SLAM으로 계속 보정합니다. 세 개를 옮기고 출발점으로 돌아오기까지 사람이 손대지 않았습니다. (전환)
+운반 임무 전체를 먼저 보여 드리겠습니다. 왼쪽 영상은 위치를 알려 주지 않은 채 지게차를 켠 장면입니다. 지게차가 LiDAR로 본 주변을 미리 만든 지도에 맞춰 자기 위치를 스스로 찾고 출발합니다. 오른쪽 영상은 일자로 놓인 팔레트 세 개를 하역 구역으로 차례로 옮기는 장면입니다. 카메라로 팔레트를 인식하고, 장애물을 피하는 경로로 접근해 포크를 넣고, 들어 올려 운반한 뒤 하역하고, 다음 팔레트로 갑니다. 이동하는 동안 위치는 바퀴 오도메트리를 LiDAR SLAM으로 계속 보정합니다. 세 개를 옮기고 출발점으로 돌아오기까지 사람이 손대지 않았고, 시뮬레이션 시간으로 466초 걸렸습니다. 차량 모델은 팀이 실제 차체를 재서 만든 것입니다. (전환)
 
 [Sources]
 영상: Isaac Sim 탑뷰 (11주차 렌더 재사용)
@@ -56,7 +56,7 @@
 <div class="lgd7"><span class="lg"><span class="sw ln" style="background:#8fd0dc"></span>접근 경로</span><span class="lg"><span class="sw ln" style="background:#e8dc78"></span>운반 경로</span><span class="lg"><span class="sw ln" style="background:#cdb6dd"></span>복귀 경로</span><span class="lg"><span class="sw ring" style="border-color:#33ef63"></span>하역 위치</span></div>
 </div>
 </div>
-<div class="takeaway">실측 차체 모델에 RGB-D 카메라와 2D LiDAR를 적용해 개입 없이 466 s 만에 완주했습니다</div>
+
 </div></x-import>
 </section>
 
@@ -97,7 +97,7 @@
 <div class="lgd7"><span class="lg"><span class="sw ln" style="background:#8fd0dc"></span>접근 경로</span><span class="lg"><span class="sw ln" style="background:#e8dc78"></span>운반 경로</span><span class="lg"><span class="sw ln" style="background:#cdb6dd"></span>복귀 경로</span><span class="lg"><span class="sw ring" style="border-color:#33ef63"></span>하역 위치</span></div>
 </div>
 </div>
-<div class="takeaway">랜덤 배치의 남은 실패 1회는 두 번째 팔레트 앞 재관측 단계에서 정지한 사례입니다</div>
+
 </div></x-import>
 </section>
 
@@ -142,7 +142,7 @@
 <div class="lgd7"><span class="lg"><span class="sw ln" style="background:#0d73ff"></span>접근 경로</span><span class="lg"><span class="sw ln" style="background:#ffa60a"></span>운반 경로</span><span class="lg"><span class="sw ln" style="background:#8c33d9"></span>복귀 경로</span><span class="lg"><span class="sw ring" style="border-color:#22e022"></span>하역 위치</span></div>
 </div>
 </div>
-<div class="takeaway">개선 후 10종 완주만 순응 타이어를 적용한 기본 설정 결과이며, 나머지 값은 적용 전 차체 모델 기준입니다</div>
+
 </div></x-import>
 </section>
 
@@ -162,7 +162,7 @@ missions.csv: done 82 건 delivery_error — 중앙 14.7 · p90 33.1 · 최대 4
 <div class="stack dl14c"><p class="panel-h">연속 이송 하역 오차 분포 (82건 · 5 mm 구간)</p><svg class="diagram dl14" viewBox="0 0 640 300" role="img" aria-label="하역 오차 분포 막대그래프, 5 mm 구간별 건수: 0–5 mm 14건, 5–10 mm 13건, 10–15 mm 16건, 15–20 mm 13건, 20–25 mm 8건, 25–30 mm 6건, 30–35 mm 5건, 35–40 mm 2건, 40–45 mm 5건. 80 mm 판정선은 모든 막대보다 오른쪽"><g font-family="var(--uos-font)"><line x1="56" y1="176.6" x2="616" y2="176.6" stroke="#e3e7ec" stroke-width="1"/><text x="46" y="181.6" text-anchor="end" font-size="15" fill="#5d6670">5</text><line x1="56" y1="117.1" x2="616" y2="117.1" stroke="#e3e7ec" stroke-width="1"/><text x="46" y="122.1" text-anchor="end" font-size="15" fill="#5d6670">10</text><line x1="56" y1="57.7" x2="616" y2="57.7" stroke="#e3e7ec" stroke-width="1"/><text x="46" y="62.7" text-anchor="end" font-size="15" fill="#5d6670">15</text><rect x="57.0" y="69.6" width="33.0" height="166.4" rx="3" fill="#2f74c0"><title>0–5 mm: 14건</title></rect><rect x="92.0" y="81.4" width="33.0" height="154.6" rx="3" fill="#2f74c0"><title>5–10 mm: 13건</title></rect><rect x="127.0" y="45.8" width="33.0" height="190.2" rx="3" fill="#2f74c0"><title>10–15 mm: 16건</title></rect><rect x="162.0" y="81.4" width="33.0" height="154.6" rx="3" fill="#2f74c0"><title>15–20 mm: 13건</title></rect><rect x="197.0" y="140.9" width="33.0" height="95.1" rx="3" fill="#2f74c0"><title>20–25 mm: 8건</title></rect><rect x="232.0" y="164.7" width="33.0" height="71.3" rx="3" fill="#2f74c0"><title>25–30 mm: 6건</title></rect><rect x="267.0" y="176.6" width="33.0" height="59.4" rx="3" fill="#2f74c0"><title>30–35 mm: 5건</title></rect><rect x="302.0" y="212.2" width="33.0" height="23.8" rx="3" fill="#2f74c0"><title>35–40 mm: 2건</title></rect><rect x="337.0" y="176.6" width="33.0" height="59.4" rx="3" fill="#2f74c0"><title>40–45 mm: 5건</title></rect><line x1="56" y1="236" x2="616" y2="236" stroke="#8c97a3" stroke-width="2"/><text x="56.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">0</text><text x="126.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">10</text><text x="196.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">20</text><text x="266.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">30</text><text x="336.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">40</text><text x="406.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">50</text><text x="476.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">60</text><text x="546.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">70</text><text x="616.0" y="258" text-anchor="middle" font-size="15" fill="#5d6670">80</text><line x1="616.0" y1="16" x2="616.0" y2="236" stroke="#d64541" stroke-width="2" stroke-dasharray="6 5"/><text x="608.0" y="34" text-anchor="end" font-size="16" fill="#1b1f24">성공 판정선 80 mm</text><text x="336.0" y="284" text-anchor="middle" font-size="16" fill="#3c4650">하역 수평 거리 오차 (mm)</text><text x="16" y="16" font-size="16" fill="#3c4650">하역 수 (건)</text></g></svg></div>
 <div class="stack dl14r"><table class="comparison h7 dlt14"><tr><th>항목</th><th>값</th></tr><tr><td>평가 대상</td><td>연속 이송 하역 82건 (수평 거리 오차)</td></tr><tr><td>중앙값 · p90</td><td>14.7 mm · 33.1 mm</td></tr><tr><td>최대 오차 · 판정선</td><td>43.9 mm (80 mm 이내 전부 통과)</td></tr><tr><td>위치 보정</td><td>하역 구역 LiDAR 표지 스캔 정합</td></tr></table></div>
 </div>
-<div class="takeaway">하역 구역 표지는 시뮬레이션에 배치한 기준물이며, 실제 현장 설치 가능 여부는 마지막 장에서 여쭙겠습니다</div>
+
 </div></x-import>
 </section>
 
@@ -208,7 +208,7 @@ dk_epal_random_1_s0: riib random_1, learned 원거리 인식 · SLAM · BOTTOM_D
 <div class="stack rc14r"><table class="comparison h7 rct14"><tr><th>단계</th><th>방법</th></tr><tr><td>인스턴스 분할</td><td>합성 8,160장면 YOLO 분리 · 재현율 98.6 %</td></tr><tr><td>규격 치수 정합</td><td>분리된 깊이 영역에 EPAL 6 규격 정합</td></tr><tr><td>대상 선택 · 추적</td><td>지시 구역 내 다중 프레임 추적 (뒤바뀜 0)</td></tr></table>
 <div class="lgd7"><span class="lg"><span class="sw ln" style="background:#0d73ff"></span>접근 경로</span><span class="lg"><span class="sw ln" style="background:#ffa60a"></span>운반 경로</span><span class="lg"><span class="sw ln" style="background:#8c33d9"></span>복귀 경로</span><span class="lg"><span class="sw ring" style="border-color:#22e022"></span>하역 위치</span></div></div>
 </div>
-<div class="takeaway">다중 프레임 자세 오차는 1.3–1.5 m 거리에서 20 mm · 2° 이내이며, 대상이 모호하면 콘솔에서 운용자가 선택합니다</div>
+<div class="takeaway">다중 프레임 자세 오차는 1.3–1.5 m에서 20 mm · 2° 이내입니다(시뮬레이션)</div>
 </div></x-import>
 </section>
 
@@ -230,7 +230,7 @@ dk_grounded_random_1_s0(grounded, quarter · chase · robot-camera) · dk_shelf_
 <div class="stack rc14r"><table class="comparison h7 bd14"><tr><th>대상</th><th>판단 근거</th><th>결과</th></tr><tr><td>일반 팔레트 (EPAL 6)</td><td>양 옆면 블록 줄 확인</td><td>옆면 확인 후 이송 완주</td></tr><tr><td>밑판 없는 팔레트</td><td>양 옆면 블록 줄 확인 (밑판 무관)</td><td>옆면 확인 후 이송 완주</td></tr><tr><td>선반</td><td>원거리 받침 구조 미확인</td><td>거부 (삽입 시도 0)</td></tr></table>
 <div class="lgd7"><span class="lg"><span class="sw ln" style="background:#0d73ff"></span>접근 경로</span><span class="lg"><span class="sw ln" style="background:#ffa60a"></span>운반 경로</span><span class="lg"><span class="sw ln" style="background:#8c33d9"></span>복귀 경로</span><span class="lg"><span class="sw ring" style="border-color:#22e022"></span>하역 위치</span></div></div>
 </div>
-<div class="takeaway">옆면 구조 확인 시 팔레트당 이송 주기는 73–86 s (약 50 %) 늘지만 자율 동작 확보 후 줄입니다</div>
+
 </div></x-import>
 </section>
 
@@ -250,7 +250,7 @@ FMS 사례 조사(제품 7종) → 대기열 · 상태 · 경보 · 실적 요�
 <figure class="shot cs14b"><img class="media" src="assets/c07_health.png" alt="운용 콘솔 상태 · 경보 목록. 제어 연결, 미디어 연결, 위치, 스캔, 지도, 정지, 구동 허가 등이 초록 점과 함께 나열됨"><figcaption>제어 연결 · 센서 · 위치 · 구동 허가 상태 감시와 이상 경보</figcaption></figure>
 <figure class="shot cs14c"><img class="media" src="assets/c07_summary.png" alt="운용 콘솔 미션 결과 카드. 완료 · 실패 · 취소 수와 팔레트별 완료 / 전체 표"><figcaption>임무 완료 · 실패 · 취소 건수와 팔레트별 처리 실적 요약</figcaption></figure>
 </div>
-<div class="takeaway">같은 운용 콘솔로 Isaac 시뮬레이션 차량과 실제 개발 차량을 함께 제어합니다</div>
+
 </div></x-import>
 </section>
 
@@ -297,7 +297,7 @@ h02_board_top.jpg · h03_layout_top.jpg (9주차, EasyEDA 렌더 · 배치도) �
 <figure class="shot mb14b"><img class="media" src="assets/h03_layout_top.jpg" alt="메인보드 PCB 배치도 앞면. 외곽 치수선 114.173 × 91.567 mm"><figcaption>메인보드 V1.0 PCB 배치도</figcaption></figure>
 <div class="stack mb14r"><table class="comparison h7 mbt14"><tr><th>항목</th><th>내용</th></tr><tr><td>보드 구성</td><td>STM32H743 · DRV8244 × 4 · 12/5/19 V 전원</td></tr><tr><td>부속 보드</td><td>MT6701 · KTH7801 엔코더 · LVDS 변환 보드</td></tr><tr><td>조립 · 펌웨어</td><td>11월 24일 조립 완료, 펌웨어 탑재 · 검증 통과</td></tr><tr><td>통신 검증</td><td>30 s 연속 통신 누락 0 · 왕복 최대 9.14 ms</td></tr></table></div>
 </div>
-<div class="takeaway">비상정지는 콘솔과 통신 끊김 감지로 처리하며, 메인보드 V1.0을 최종판으로 실차에 탑재합니다</div>
+
 </div></x-import>
 </section>
 
@@ -319,7 +319,7 @@ hw_jetson.jpg © NVIDIA, hw_d435.jpg Commons CC BY-SA 4.0 — SOURCES.md: 사진
 </div>
 <div class="stack dv14r"><table class="comparison h7 dvt14"><tr><th>장비</th><th>확인 방법</th><th>결과</th></tr><tr><td>STM32H743 ↔ Jetson</td><td>600 s 연속 통신 시험</td><td>누락 0 · 왕복 최대 10.26 ms</td></tr><tr><td>Jetson Orin Nano</td><td>6코어 최대 부하 5분 (20 ms 주기)</td><td>간격 최대 29.6 ms (기준 80 ms)</td></tr><tr><td>RealSense D435i</td><td>Jetson 연결 후 2분 기록</td><td>자이로 400 Hz · 가속도 200 Hz</td></tr><tr><td>RPLIDAR A2M12</td><td>연결 시험</td><td>시험 전</td></tr></table></div>
 </div>
-<div class="takeaway">11월 17일 기준 확인 결과이며, D435i의 관성 센서 출력은 실차 SLAM 방향 보정에 활용할 예정입니다</div>
+
 </div></x-import>
 </section>
 
@@ -339,7 +339,7 @@ bench9 실보드: ④ 거리 0.5 회전 목표 2,048 → 차단 2,055(+7), ⑥ h
 <figure class="shot bn14a"><img class="media" src="assets/h16_bench.png" alt="운용 콘솔의 모터 벤치 화면. 축 · 측정 · 모드 선택, 듀티와 시간 입력, 시작 · STOP · DISARM 버튼, 오른쪽에 최근 10초 바퀴 카운트와 전류 그래프"><figcaption>운용 콘솔의 모터 벤치 화면 (축 · 모드 설정 및 엔코더 · 전류 그래프)</figcaption></figure>
 <div class="stack bn14r"><table class="comparison h7 bnt14"><tr><th>시험</th><th>조건</th><th>결과</th></tr><tr><td>조향 위치 제어</td><td>0.5 회전 거리 정지 · 10 s 유지 (KTH7801)</td><td>출력 차단 2,055 카운트(목표 2,048) · 유지 끝 오차 0</td></tr><tr><td>바퀴 고속 회전</td><td>듀티 1.0 · 무부하 12 V (MT6701)</td><td>모터축 199.9 rev/s (바퀴 15.6 rad/s)</td></tr><tr><td>구속 전류 제한</td><td>위치 유지 중 축 구속 (4 A 제한)</td><td>12.9 s 유지 · 고장 0 · 제자리 복귀</td></tr><tr><td>바퀴 속도 제어</td><td>엔코더 기반 PI 속도 제어</td><td>12월 2일 구현 후 시험 중</td></tr></table></div>
 </div>
-<div class="takeaway">차체 장착 전 단품 시험 결과이며, 바퀴 속도 PI 제어는 바닥 주행 제어에 적용할 예정입니다</div>
+
 </div></x-import>
 </section>
 
@@ -360,7 +360,7 @@ README 개정 6(2026-12-02, KTH 세트 출력 뒤); render_kth_assembly.png 왼�
 <figure class="shot pp14b"><img class="media" src="assets/h17_encoder.png" alt="CAD 렌더. RS-550 모터 뒤쪽 캔에 노란 고리와 주황 받침으로 엔코더 보드를 고정한 마운트"><figcaption>RS-550 모터용 엔코더 마운트 (자석–칩 간격 약 1 mm)</figcaption></figure>
 <figure class="shot pp14c"><img class="media" src="assets/h17_cap.png" alt="CAD 렌더. 구멍 지름을 옆면에 새긴 주황색 원통 캡 세 개"><figcaption>조향축 자석 캡 공차 시험품 3종 (10.2 · 10.35 · 10.5 mm)</figcaption></figure>
 </div>
-<div class="takeaway">Bambu Lab 프린터로 1차 출력과 조립 맞춤을 확인해 거치대와 KTH7801 마운트 걸쇠를 개정했습니다</div>
+
 </div></x-import>
 </section>
 
