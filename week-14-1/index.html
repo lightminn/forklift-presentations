@@ -3,7 +3,7 @@
 <link rel="icon" href="data:,">
 <script src="vendor/react.production.min.js"></script><script src="vendor/react-dom.production.min.js"></script><script src="./support.js"></script></head>
 <body><x-dc><helmet><meta name="viewport" content="width=device-width, initial-scale=1"><title>리보틱스 2차 미팅</title>
-<link rel="stylesheet" href="vendor/uos-slide-template/fonts/fonts.css"><link rel="stylesheet" href="vendor/uos-slide-template/_ds_bundle.css"><link rel="stylesheet" href="vendor/uos-slide-template/styles.css"><link rel="stylesheet" href="deck.css?v=03505bdb1519"><script src="vendor/uos-slide-template/_ds_bundle.js"></script></helmet>
+<link rel="stylesheet" href="vendor/uos-slide-template/fonts/fonts.css"><link rel="stylesheet" href="vendor/uos-slide-template/_ds_bundle.css"><link rel="stylesheet" href="vendor/uos-slide-template/styles.css"><link rel="stylesheet" href="deck.css?v=4111ba6a607c"><script src="vendor/uos-slide-template/_ds_bundle.js"></script></helmet>
 <x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1280" height="720" hint-size="100%,100%">
 <section class="title-section" data-label="리보틱스 2차 미팅" data-screen-label="01" data-duration="20" data-speaker-notes="권장 20초
 
@@ -62,18 +62,19 @@
 
 <section data-label="시연 시나리오 5종" data-screen-label="04" data-duration="70" data-speaker-notes="권장 70초
 
-미팅 뒤에 보내 주신 시연 시나리오 다섯 가지입니다. 실제 지게차 크기 2.8 곱하기 1.13미터에 대해 개발 차량 크기 비율로 환경을 줄였고, 길이 방향 0.52배, 폭 방향 0.56배입니다. 좁은 통로 rack, 일자 배치, 랜덤 배치, 트레일러의 네 가지는 Isaac에서 인식부터 하역까지 자율로 마쳤습니다. 컨베이어 사이 이송은 줄이면 컨베이어 높이가 약 0.37미터인데, 개발 차량의 포크 중심을 가장 높이 올려도 0.32미터라 닿지 않습니다. 이 부분은 마지막에 여쭙겠습니다. 각 장면은 다음 장들에서 보여 드리겠습니다. (전환)
+미팅 뒤에 보내 주신 시연 시나리오 다섯 가지입니다. 실제 지게차 크기 2.8 곱하기 1.13미터에 대해 개발 차량 크기 비율로 환경을 줄였고, 길이 방향 0.52배, 폭 방향 0.56배입니다. 좁은 통로 rack, 일자 배치, 랜덤 배치, 트레일러의 네 가지는 Isaac에서 인식부터 하역까지 자율로 마쳤습니다. 컨베이어 사이 이송은 팔레트를 높은 면에서 집고 높은 면에 놓아야 해서, 작업마다 승강 높이를 맞추는 기능을 지금 개발하고 있고 축소한 0.14미터 높이로 먼저 시험할 예정입니다. 실제 컨베이어 높이는 마지막에 여쭙겠습니다. 각 장면은 다음 장들에서 보여 드리겠습니다. (전환)
 
 [Sources]
 표: 리보틱스 시연 시나리오별 결과 (Isaac 시뮬레이션), 썸네일은 뒤 장 영상의 한 프레임
-리보틱스 시연 시나리오 5종 · 축척 0.52 / 0.56 · 컨베이어 불가(포크 중심 최대 0.32 m vs 축소 0.365–0.39 m): 이 저장소 week-08 (8주차)
+리보틱스 시연 시나리오 5종 · 축척 0.52 / 0.56: 이 저장소 week-08 (8주차)
+컨베이어: 작업별 승강 높이(높은 면 집기 · 놓기) 개발 중, 축소 높이 0.14 m 로 시험 예정 — 높이 한계로 불가라는 이전 결론은 철회: 총괄 기록 (forklift-main, 2026-12-03)
 일자 · 랜덤 배치 연속 이송: lightminn/forklift main docs/validation/2026-11-06-ct-status-survey.md (+ missions.csv)
 트레일러 5/5: 이 저장소 week-11 (11주차)
 좁은 통로 무작위 배치 10가지 완주(순응 타이어 적용 뒤): 이 저장소 week-12 (12주차)
 [/Sources]" style="background:#fff">
 <x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="03  소프트웨어 · 시연 시나리오 5종"><div class="slide-body">
-<h2 class="headline">시연 시나리오 5종 중 4종 자율 완주, 컨베이어는 포크 높이 제약</h2>
-<table class="comparison h7 sc14"><tr><th class="tcol"></th><th>시나리오</th><th>내용</th><th>결과</th></tr><tr><td class="tcol"><img src="assets/th_aisle.jpg" alt="좁은 통로 rack 장면"></td><td>좁은 통로 rack</td><td>양쪽 rack 바닥 칸 팔레트 반출 · 이송</td><td>무작위 배치 10종 모두 완주</td></tr><tr><td class="tcol"><span class="tnone" aria-hidden="true"></span></td><td>컨베이어 이송</td><td>컨베이어 간 이송 (축소 높이 0.37 m)</td><td>불가 (포크 0.32 m < 0.37 m)</td></tr><tr><td class="tcol"><img src="assets/th_line.jpg" alt="일자 배치 장면"></td><td>일자 배치</td><td>일자 배치 팔레트 3개 하역 구역 이송</td><td>3개 연속 이송 완주</td></tr><tr><td class="tcol"><img src="assets/th_random.jpg" alt="랜덤 배치 장면"></td><td>랜덤 배치</td><td>초기 틀어짐 10° 이내 팔레트 이송</td><td>3개 연속 이송 완주</td></tr><tr><td class="tcol"><img src="assets/th_trailer.jpg" alt="트레일러 장면"></td><td>트레일러</td><td>좌우 벽이 막힌 트레일러 내부 반출</td><td>반출부터 하역까지 완주</td></tr></table>
+<h2 class="headline">시나리오 5종 중 4종 자율 완주, 컨베이어는 승강 높이 제어 개발 중</h2>
+<table class="comparison h7 sc14"><tr><th class="tcol"></th><th>시나리오</th><th>내용</th><th>결과</th></tr><tr><td class="tcol"><img src="assets/th_aisle.jpg" alt="좁은 통로 rack 장면"></td><td>좁은 통로 rack</td><td>양쪽 rack 바닥 칸 팔레트 반출 · 이송</td><td>무작위 배치 10종 모두 완주</td></tr><tr><td class="tcol"><span class="tnone" aria-hidden="true"></span></td><td>컨베이어 이송</td><td>컨베이어 간 팔레트 이송</td><td>승강 높이 제어 개발 중 (축소 0.14 m 시험 예정)</td></tr><tr><td class="tcol"><img src="assets/th_line.jpg" alt="일자 배치 장면"></td><td>일자 배치</td><td>일자 배치 팔레트 3개 하역 구역 이송</td><td>3개 연속 이송 완주</td></tr><tr><td class="tcol"><img src="assets/th_random.jpg" alt="랜덤 배치 장면"></td><td>랜덤 배치</td><td>초기 틀어짐 10° 이내 팔레트 이송</td><td>3개 연속 이송 완주</td></tr><tr><td class="tcol"><img src="assets/th_trailer.jpg" alt="트레일러 장면"></td><td>트레일러</td><td>좌우 벽이 막힌 트레일러 내부 반출</td><td>반출부터 하역까지 완주</td></tr></table>
 <div class="takeaway">실제 지게차(2.8 × 1.13 m) 대비 개발 차량 크기로 시연 환경을 축소해 검증했습니다 (길이 0.52배 · 폭 0.56배)</div>
 </div></x-import>
 </section>
@@ -256,13 +257,12 @@ FMS 사례 조사(제품 7종) → 대기열 · 상태 · 경보 · 실적 요�
 
 <section data-label="실차 시스템 구성" data-screen-label="13" data-duration="60" data-speaker-notes="권장 60초
 
-여기서부터 하드웨어입니다. 시뮬레이션에서 만든 소프트웨어를 실제 차량에 올리는 구성입니다. 전원은 12볼트 배터리 하나이고, 메인보드 전원부가 모터용 12볼트, 보드와 센서용 5볼트, Jetson용 19볼트를 만듭니다. 상위 제어는 Jetson Orin Nano Super로, 팔레트 인식과 위치 추정, 경로 계획과 추종을 맡고 시뮬레이션에서 쓴 소프트웨어를 그대로 올립니다. 하위 제어는 자체 설계한 메인보드의 STM32H743으로, 바퀴 속도와 조향, 승강 위치를 제어하고 명령이 끊기면 정지합니다. 모터는 뒤 바퀴 좌우와 조향, 승강의 네 개이고, DRV8244 드라이버 네 개와 엔코더 네 개가 붙습니다. 센서는 과제의 Gemini 335Le와 같은 스테레오 깊이 방식인 D435i와 2D LiDAR A2M12입니다. (전환)
+여기서부터 하드웨어입니다. 시뮬레이션에서 만든 소프트웨어를 실제 차량에 올리는 구성입니다. 전원은 12볼트 배터리 하나이고, 메인보드 전원부가 모터용 12볼트, 보드와 센서용 5볼트, Jetson용 19볼트를 만듭니다. 상위 제어는 Jetson Orin Nano Super로, 팔레트 인식과 위치 추정, 경로 계획과 추종을 맡고 시뮬레이션에서 쓴 소프트웨어를 그대로 올립니다. 하위 제어는 자체 설계한 메인보드의 STM32H743으로, 바퀴 속도와 조향, 승강 위치를 제어하고 명령이 끊기면 정지합니다. 모터는 뒤 바퀴 좌우와 조향, 승강의 네 개이고, DRV8244 드라이버 네 개와 엔코더 네 개가 붙습니다. 센서는 D435i와 2D LiDAR A2M12입니다. (전환)
 
 [Sources]
 그림: 제품 사진과 메인보드 설계 렌더
 09 장 전력 · 제어 계통(12 V · 5 V · 19 V, Jetson ↔ STM32H743 USB, DRV8244 × 4, 엔코더 MT6701 × 2 · KTH7801 × 2): 이 저장소 week-11 (11주차)
 hw_jetson.jpg NVIDIA 제품 페이지 이미지(© NVIDIA), h02_board_top.jpg EasyEDA 3D 렌더(9주차), hw_d435.jpg Wikimedia Commons Marc Auledas CC BY-SA 4.0, hw_lidar.jpg 과제 브리프 3쪽 — SOURCES.md: 사진
-D435i 선정 이유(같은 스테레오 방식 · 팀 사용 경험 · ROS 2 자료): docs/hardware.md
 [/Sources]" style="background:#fff">
 <x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="12  하드웨어 · 실차 시스템 구성"><div class="slide-body">
 <h2 class="headline">시뮬레이션 소프트웨어는 Jetson에, 모터 제어는 자체 메인보드에 탑재</h2>
@@ -275,7 +275,7 @@ D435i 선정 이유(같은 스테레오 방식 · 팀 사용 경험 · ROS 2 자
 </div>
 <div class="stack sy14r"><table class="comparison h7 syt14"><tr><th>구성</th><th>장치</th><th>역할</th></tr><tr><td>전원</td><td>12 V 배터리 · 메인보드 전원부</td><td>모터 12 V · 보드 5 V · Jetson 19 V</td></tr><tr><td>상위 제어</td><td>Jetson Orin Nano Super</td><td>인식 · 위치 · 경로 (시뮬 SW 탑재)</td></tr><tr><td>하위 제어</td><td>메인보드 V1.0 (STM32H743 · USB)</td><td>속도 · 조향 · 승강 제어, 두절 정지</td></tr><tr><td>구동</td><td>DRV8244 × 4 · 모터 · 엔코더 각 4</td><td>후륜 MT6701 · 조향 · 승강 KTH7801</td></tr><tr><td>센서</td><td>D435i · RPLIDAR A2M12</td><td>팔레트 깊이 인식 · 2D SLAM</td></tr></table></div>
 </div>
-<div class="takeaway">D435i는 Gemini 335Le와 같은 스테레오 깊이 방식이며, 팀 사용 경험과 ROS 2 자료를 고려해 선정했습니다</div>
+
 </div></x-import>
 </section>
 
@@ -383,7 +383,7 @@ README 개정 6(2026-12-02, KTH 세트 출력 뒤); render_kth_assembly.png 왼�
 
 <section data-label="확인 요청 사항" data-screen-label="19" data-duration="60" data-speaker-notes="권장 60초
 
-마지막으로 여쭙고 싶은 것이 다섯 가지 있습니다. 첫째, 실제 차량으로 시연할 시나리오를 어느 것으로 하면 좋을지입니다. 실차는 일자 배치처럼 단순한 장면부터 시작하려고 합니다. 둘째, 하역 위치 보정에 쓰는 LiDAR 높이의 표지를 실제 현장 하역 칸에 둘 수 있는지입니다. 셋째, 개발 차량의 포크가 0.32미터까지만 올라가서, 시연용 컨베이어 높이를 낮출 수 있는지 아니면 컨베이어 시나리오를 빼도 되는지입니다. 넷째, 현장 영상과 3D 포인트 클라우드 자료, 그리고 제안해 주셨던 Gemini 335 카메라 대여가 가능한지입니다. 다섯째, 과제 이후에도 이어서 협력할 방향을 함께 논의할 수 있는지입니다. 이상으로 발표를 마치겠습니다. 질문 있으시면 해 주시기 바랍니다.
+마지막으로 여쭙고 싶은 것이 다섯 가지 있습니다. 첫째, 실제 차량으로 시연할 시나리오를 어느 것으로 하면 좋을지입니다. 실차는 일자 배치처럼 단순한 장면부터 시작하려고 합니다. 둘째, 하역 위치 보정에 쓰는 LiDAR 높이의 표지를 실제 현장 하역 칸에 둘 수 있는지입니다. 셋째, 시연에 쓸 컨베이어의 실제 높이가 얼마인지, 그리고 높이를 줄여서 시연해도 되는지입니다. 넷째, 현장 자료를 공유받을 수 있는지와 Gemini 335 카메라 대여가 가능한지입니다. 다섯째, 과제 이후에도 이어서 협력할 방향을 함께 논의할 수 있는지입니다. 이상으로 발표를 마치겠습니다. 질문 있으시면 해 주시기 바랍니다.
 
 [Sources]
 표: 리보틱스에 확인할 사항
@@ -392,7 +392,7 @@ README 개정 6(2026-12-02, KTH 세트 출력 뒤); render_kth_assembly.png 왼�
 [/Sources]" style="background:#fff">
 <x-import component-from-global-scope="UOSSlideDS.ContentSlide" hint-size="100%,100%" title="18  질의응답 · 확인 요청 사항"><div class="slide-body">
 <h2 class="headline">실차 시연 범위와 현장 환경, 추가 협력 방향을 여쭙니다</h2>
-<table class="comparison h7 qa14"><tr><th>항목</th><th>질문</th></tr><tr><td>실차 시연 범위</td><td>실차 시연은 일자 배치처럼 단순한 시나리오부터 진행해도 될까요?</td></tr><tr><td>하역 구역 표지</td><td>하역 보정용 LiDAR 높이 표지를 실제 현장 하역 구역에 설치할 수 있나요?</td></tr><tr><td>컨베이어 높이</td><td>포크 높이(최대 0.32 m)에 맞춰 컨베이어 높이를 낮추거나 시나리오에서 빼도 될까요?</td></tr><tr><td>현장 자료 · 센서</td><td>현장 자료 공유와 Gemini 335 시리즈 카메라 대여가 가능할까요?</td></tr><tr><td>후속 협력 방향</td><td>과제 이후 협력 방향을 논의할 수 있을까요?</td></tr></table>
+<table class="comparison h7 qa14"><tr><th>항목</th><th>질문</th></tr><tr><td>실차 시연 범위</td><td>실차 시연은 일자 배치처럼 단순한 시나리오부터 진행해도 될까요?</td></tr><tr><td>하역 구역 표지</td><td>하역 보정용 LiDAR 높이 표지를 실제 현장 하역 구역에 설치할 수 있나요?</td></tr><tr><td>컨베이어 높이</td><td>시연용 컨베이어의 실제 높이는 얼마인가요? 높이를 축소해 진행해도 될까요?</td></tr><tr><td>현장 자료 · 센서</td><td>현장 자료 공유와 Gemini 335 시리즈 카메라 대여가 가능할까요?</td></tr><tr><td>후속 협력 방향</td><td>과제 이후 협력 방향을 논의할 수 있을까요?</td></tr></table>
 
 </div></x-import>
 </section>

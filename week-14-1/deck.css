@@ -1205,3 +1205,7 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .slide-body:not(:has(.takeaway)) .mb14 { grid-template-columns:minmax(0,1.08fr) minmax(0,1.08fr) minmax(0,1fr); }
 .slide-body:not(:has(.takeaway)) .bn14 { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
 .slide-body:not(:has(.takeaway)) .cs14 { grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.05fr); gap:12px; }
+/* slide 03 keeps its band: shorter thumbnail rows so the band stays inside the frame */
+.comparison.h7.sc14 td { padding:4px 12px; }
+.comparison.h7.sc14 td.tcol img, .comparison.h7.sc14 td.tcol .tnone { width:112px; height:62px; }
+.comparison.h7.sc14 td.tcol, .comparison.h7.sc14 th.tcol { width:122px; }
