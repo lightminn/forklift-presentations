@@ -1104,7 +1104,7 @@ video::-webkit-media-controls, video::-webkit-media-controls-enclosure { display
 .comparison.h7.rl12.rl6 td:nth-child(1), .comparison.h7.rl12.rl6 td:nth-child(2) { white-space:normal; }
 .comparison.h7.rl12.rl6 td:nth-child(3) { white-space:normal; }
 
-/* ---- week 14-1 (Riibotics second meeting) ---- */
+/* ---- week 15-1 (Riibotics second meeting; was week-14-1 until 2026-12-03) ---- */
 /* tables whose rows start with a thumbnail (summary, scenarios) */
 .comparison.h7.sum14, .comparison.h7.sc14 { font-size:20px; line-height:1.3; }
 .comparison.h7.sum14 td, .comparison.h7.sc14 td { vertical-align:middle; padding:7px 12px; }
@@ -1216,3 +1216,5 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .bt14 > .shot .media { width:100%; height:auto; }
 .bt14 > .shot figcaption { font-size:17px; margin-top:6px; }
 .bt14r { justify-content:center; }
+.bt14 { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
+.comparison.h7.bd14 td:first-child { white-space:nowrap; }
