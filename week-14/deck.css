@@ -1135,3 +1135,9 @@ video::-webkit-media-controls, video::-webkit-media-controls-enclosure { display
 .slr14 .note12 { font-size:20px; color:#1b1f24; line-height:1.45; }
 .comparison.h7.pl14 { font-size:20px; line-height:1.4; }
 .comparison.h7.pl14 td, .comparison.h7.pl14 th { padding:12px 12px; vertical-align:middle; }
+.slvw14 { gap:8px; min-height:0; justify-content:center; }
+.slvw14 > .slv14 { flex:1 1 auto; min-height:0; }
+.slvw14 .lgd7 { gap:4px 18px; font-size:16px; }
+.sl14.vid .slc14 .slm14 { max-height:230px; }
+.sl14.vid .slr14 { gap:12px; }
+.sl14.vid .slin14 { font-size:19px; }

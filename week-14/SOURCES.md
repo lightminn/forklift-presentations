@@ -2,7 +2,7 @@
 
 장 번호는 화면 제목 번호다(표지 다음 01 부터): 01 12주차 이후 진행, 02 메인보드로 모터 구동, 03 모터 위치 제어 시험, 04 바퀴 모터 속도와 한도, 05 3D 프린트 부품, 06 SLAM 위치 정확도, 07 다음 계획. 구성안의 06 장(승강 원점 · 높이)과 09 장(실차 지도 준비)은 총괄 결정(2026-12-03)으로 07 장 표에 접었다.
 
-쪽별 출처의 전체 목록은 `build_deck.py` 의 각 장 `sources` 와 발표자 노트의 [Sources] 블록이다(`SCRIPT.md` 에는 넣지 않는다). 화면 문구는 agy(Gemini 4 Neon High)가 썼고, 원재료와 어긋난 칸은 사실만 적어 되돌려 다시 쓰게 했다(4 회: 03 헤드라인 · 03 표 1행, 04 주석 1, 05 마운트 이름, 06 헤드라인 · 주석).
+쪽별 출처의 전체 목록은 `build_deck.py` 의 각 장 `sources` 와 발표자 노트의 [Sources] 블록이다(`SCRIPT.md` 에는 넣지 않는다). 화면 문구는 agy(Gemini 4 Neon High)가 썼고(06 장 영상 범례의 경로 이름 넷은 12주차 agy 문구, 「지도에 없는 상자」는 이 덱 06 장 agy 문구를 그대로 씀), 원재료와 어긋난 칸은 사실만 적어 되돌려 다시 쓰게 했다(4 회: 03 헤드라인 · 03 표 1행, 04 주석 1, 05 마운트 이름, 06 헤드라인 · 주석).
 
 ## 로봇 저장소 (lightminn/forklift, main fa0c9795 기준)
 
@@ -28,5 +28,6 @@
 | `h17_stack.png` (f0925db0a910) | 로봇 저장소 `artifacts/cad/driver-fan-mount/jetson_stack/render_assembly_iso_fan_side.png`(git 무시 산출물, 원본 c4d55310764c, 1362 × 1078) | 부품 둘레로 잘라 1255 × 919 |
 | `h17_encoder.png` (b61d8cebd624) | `artifacts/cad/rs550-encoder-mount/render_kth_assembly.png`(원본 ec71af47686d, 1780 × 930; README: mt = 바퀴 L/R, kth = 조향 M / 승강 H) | 조립 그림 하나만 잘라 429 × 779 |
 | `h17_cap.png` (9939d01f38de) | `artifacts/cad/steer-shaft-magnet-cap/render_cap_fit_plate.png`(원본 0833b4167a53, 1472 × 694) | 잘라서 661 × 390 |
+| `s06_boxes.mp4` (58952a7d2ffd) · `s06_boxes_poster.jpg` (1bbea909a04d) | ws1 Isaac 렌더(2026-12-03, isaac_array 잡 23692, 11 분 26 초, 스냅숏 `d14w_fa0c9795` = 로봇 main fa0c9795): `test_runs/deck14w/runs/d14w_O_line_m_s0/live/epoch_1/run/transport.mp4`(탑뷰 1280 × 720, 143.0 s, sha256 3408abe80debeb82…). 장면은 `tools/slam_scene_variant.py` + `boxes_line_m.json` 으로 만든 line_m + 상자 넷(0.6 × 0.6 × 1.5 m; 결과 시험의 O 장면과 같은 sha256 8a0fbed9…), 조사 지도 `line_m_team_spec_quantized_0ff9e3bdff13` 에서 위치 추정(START_RELOC=off, seed 0, 임무 P-1 → D-1 한 번: done, 하역 오차 6.1 mm). 같은 실행의 `view_quarter.mp4`(db9b9325c904…)는 쓰지 않음 | (60, 0)부터 1080 × 720 을 잘라 4 배속 · 960 × 640 · 소리 없음, 포스터는 9 s 프레임. 겹친 선 색은 경로 표시(접근 · 운반 · 복귀, 하역 고리), 베이지 상자는 렌더에서 뽑은 색으로 범례 |
 | 03 · 04 · 06 장 막대 그림 | 위 표의 측정값 · 결과 값으로 `build_deck.py` 가 그린 SVG | 03 장은 시간 기록이 아니라 눈금 위 구간(11-30 기록에는 움직이는 중 카운트가 없음) |
 | `riibotics-logo.png` | 이전 주와 같음 | — |
