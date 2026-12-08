@@ -1183,3 +1183,7 @@ video::-webkit-media-controls, video::-webkit-media-controls-enclosure { display
 .comparison.h7.pt15 td, .comparison.h7.pt15 th { padding:9px 10px; }
 .ph15.q4 > .shot { justify-content:center; }
 .ph15.q4 > .shot .media { height:380px; width:100%; max-height:380px; object-fit:contain; border:0; }
+/* 03 bench photo + two portrait clips (2026-12-09 bench material) */
+.ph15.b3 { grid-template-columns:minmax(0,1.81fr) minmax(0,0.8fr) minmax(0,0.8fr); gap:22px; }
+.ph15.b3 > .shot { justify-content:center; }
+.ph15.b3 > .shot .media { height:430px; width:100%; max-height:430px; object-fit:contain; border:0; }
