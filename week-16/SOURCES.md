@@ -38,6 +38,7 @@
 | `th_console.jpg` | `c07_queue.png` | 같음 | 089ab2bdcad7 | (실패 중심 판에서 01 장 콘솔 행을 빼 지금은 안 씀) |
 | `th_conveyor.jpg` | `s06_raised_poster.jpg` | 16:10 자르기 → 320 × 200 | fac37959eec6 | 01 · 03 |
 | `th_truck.jpg` | `s03_drive.mp4` 9 s 프레임 | 차체 둘레 16:10 자르기 → 320 × 200 | 1f2d78ffc208 | 01 |
+| `ns_toypallet.jpg` | `../week-05/assets/30_chassis_pallet.jpg` | 팔레트 부분 (610, 920)–(960, 1290) 자르기 | (커밋 참조) | 13 |
 | `th_map.jpg` | `s06_map.png` | 가운데 16:10 자르기 → 320 × 200 | (파일 sha256 은 커밋 참조) | 01 |
 | `h16_bench.png` | lightminn/forklift `docs/validation/2026-11-28-bench-console-c-browser.md` 의 캡처 `after_bench_driving.png`(가짜 차량 연결 화면) | 벤치 패널만 자름(200,100,1250,660) | 08890796f44a | 16 |
 | `h17_stack.png` | lightminn/forklift `artifacts/cad/driver-fan-mount/jetson_stack/render_assembly_iso_fan_side.png` (git 무시, 로컬, README 개정 3) | 제목 줄 잘라냄(0,90,1362,1078) 후 흰 여백 잘라냄 | f0925db0a910 | 17 |

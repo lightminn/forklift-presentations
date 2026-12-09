@@ -1235,3 +1235,16 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .comparison.h7.flt16 td:last-child { color:var(--uos-blue); font-weight:700; }
 .slide-body .rc14 { grid-template-columns:minmax(0,0.8fr) minmax(0,0.8fr) minmax(0,1.25fr); }
 .comparison.h7.rct14 td:first-child { white-space:nowrap; }
+
+/* 2026-12-09 week-15 feedback: midterm requests, non-standard pallets, real-forklift scope */
+.comparison.h7.mq16, .comparison.h7.rf16 { font-size:18px; line-height:1.3; }
+.comparison.h7.mq16 td, .comparison.h7.mq16 th, .comparison.h7.rf16 td, .comparison.h7.rf16 th { padding:7px 10px; white-space:normal; vertical-align:middle; }
+.comparison.h7.mq16 td:first-child, .comparison.h7.rf16 td:first-child { font-weight:700; white-space:nowrap; }
+.comparison.h7.mq16 td:last-child, .comparison.h7.rf16 td:last-child { color:var(--uos-blue); font-weight:700; }
+.comparison.h7.rf16 td:nth-child(2) { white-space:nowrap; font-weight:700; text-align:center; }
+.slide-body .vt14.ns16 { grid-template-columns:minmax(0,0.5fr) minmax(0,1.5fr); gap:22px; align-items:center; }
+.comparison.h7.qa16 { font-size:19px; }
+.comparison.h7.qa16 td { padding:10px 12px; }
+.comparison.h7.qa16 td:first-child { white-space:nowrap; font-weight:700; }
+.comparison.h7.mq16 { font-size:17px; line-height:1.25; }
+.comparison.h7.mq16 td, .comparison.h7.mq16 th { padding:5px 10px; }
