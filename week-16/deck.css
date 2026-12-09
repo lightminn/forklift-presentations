@@ -1180,7 +1180,7 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .bn14 > .shot figcaption { font-size:17px; margin-top:8px; }
 .comparison.h7.bnt14 td:last-child { color:var(--uos-blue); font-weight:700; }
 /* printed parts */
-.pp14 { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,0.6fr) minmax(0,1fr); gap:24px; min-height:0; align-items:center; }
+.pp14 { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,0.55fr) minmax(0,0.9fr) minmax(0,0.7fr); gap:20px; min-height:0; align-items:center; }
 .pp14 > .shot { height:100%; min-height:0; }
 .pp14 > .shot .media { max-height:calc(100% - 60px); }
 .pp14 > .shot figcaption { font-size:17px; margin-top:10px; }
@@ -1203,7 +1203,7 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .slide-body:not(:has(.takeaway)) .vt14 { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
 .slide-body:not(:has(.takeaway)) .dl14w { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); }
 .slide-body:not(:has(.takeaway)) .mb14 { grid-template-columns:minmax(0,1.08fr) minmax(0,1.08fr) minmax(0,1fr); }
-.slide-body:not(:has(.takeaway)) .bn14 { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+.slide-body:not(:has(.takeaway)) .bn14 { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
 .slide-body:not(:has(.takeaway)) .cs14 { grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.05fr); gap:12px; }
 /* slide 03 keeps its band: shorter thumbnail rows so the band stays inside the frame */
 .comparison.h7.sc14 td { padding:4px 12px; }
@@ -1218,3 +1218,11 @@ svg.dl14 { width:100%; height:auto; display:block; }
 .bt14r { justify-content:center; }
 .bt14 { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
 .comparison.h7.bd14 td:first-child { white-space:nowrap; }
+
+/* 2026-12-09: raised-surface and first-drive slides */
+.slide-body .vt14.sd16 { grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr); }
+.comparison.h7.sdt16 { font-size:18px; }
+.comparison.h7.sdt16 td { padding:10px 8px; white-space:normal; }
+.comparison.h7.sdt16 td:first-child { white-space:nowrap; }
+.sdn16 { font-size:18px; color:var(--uos-gray-700, #444); margin:0; }
+.vt14 .vt14v figcaption { font-size:17px; margin-top:8px; }
